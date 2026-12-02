@@ -497,6 +497,7 @@ h1 {
 #view-board .stage.rot { grid-template-columns: 1fr 28px; border-radius: 12px; z-index: 1; }
 #view-board .stage.rot .labels { display: none; }
 #view-board .stage.rot .note::after { transform: rotate(90deg); }
+#view-board .stage.rot .note { will-change: transform; }
 #view-board .handbox .hb-n { display: none; }
 #view-board .stage.rot .handbox .hb-n {
   display: block; position: absolute; left: calc(100% + 6px); top: 50%;
@@ -2649,7 +2650,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261202-222243" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-073635" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -3711,8 +3712,8 @@ function noteGate() {
     stage.classList.toggle('rot', !!box);
     if (box) {   /* laid out upright box.H wide and box.W tall, then turned anticlockwise: the nut on the left, the E string on top */
       room = 0;
-      st0.position = 'fixed'; st0.left = box.L + 'px'; st0.top = (box.T + box.H) + 'px';
-      st0.width = box.H + 'px'; st0.height = box.W + 'px'; st0.boxSizing = 'border-box';
+      st0.position = 'fixed'; st0.left = Math.round(box.L) + 'px'; st0.top = Math.round(box.T + box.H) + 'px';   /* whole pixels: turned, a half pixel blurs and shakes the letters */
+      st0.width = Math.round(box.H) + 'px'; st0.height = Math.round(box.W) + 'px'; st0.boxSizing = 'border-box';
       st0.transformOrigin = '0 0'; st0.transform = 'rotate(-90deg)';
     } else { st0.position = st0.left = st0.top = st0.width = st0.height = st0.boxSizing = st0.transformOrigin = st0.transform = ''; }
     stage.style.maxHeight = room ? room + 'px' : '';
