@@ -1280,6 +1280,8 @@ html.fg-printing .fg-head, html.fg-shot .fg-head { display: none !important; }  
   html.fg-printing .fg-pages { overflow: visible !important; }
   html.fg-printing .fg-page { width: 210mm !important; height: 297mm !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
   html.fg-printing .fg-page:last-child { break-after: auto; page-break-after: auto; }
+  /* Safari on iPhone / iPad: its own header and footer margins stay, so 88 % of A4, centred (the page keeps its shape) */
+  html.fg-printing.fg-print-fit .fg-page { width: 185mm !important; height: 261.6mm !important; margin: 0 auto !important; display: block !important; }
 }
 /* the iPhone app's PDF: only the pages, each exactly A4 in points, stacked from the top (the app captures each) */
 html.fg-shot, html.fg-shot body { margin: 0 !important; padding: 0 !important; background: #fff !important; width: 595.28px !important; min-width: 0 !important; overflow: visible !important; }
@@ -2647,7 +2649,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261202-221425" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261202-222243" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -8883,6 +8885,10 @@ function noteGate() {
         return;
       }
       document.documentElement.classList.add('fg-printing');
+      /* Safari on iPhone / iPad keeps its own margins (address, date, page numbers) whatever @page says, so an exact
+         A4 page spilled its last lines onto a second sheet (Trix): there each page is drawn a little smaller to fit */
+      var iosSafari = !window.VTiOSApp && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+      document.documentElement.classList.toggle('fg-print-fit', !!iosSafari);
       if (window.VTApp && VTApp.print) { VTApp.print(fgFileName()); return; }   /* the Android app: the system print screen (Save as PDF) */
       /* Save as PDF names the file after the page's title: the piece's name while the print screen is up, the
          app's own again afterwards (afterprint fires on save and on cancel; a timer in case a browser skips it) */
@@ -8893,8 +8899,8 @@ function noteGate() {
       timer = setTimeout(restore, 60000);
       setTimeout(function () { window.print(); }, 50);   /* the next tick, so the print preview reads the new title */
     }
-    window.addEventListener('afterprint', function () { document.documentElement.classList.remove('fg-printing'); });
-    APP.fgPrinted = function () { document.documentElement.classList.remove('fg-printing'); document.documentElement.classList.remove('fg-shot'); };   /* the apps call this when their print screen closes */
+    window.addEventListener('afterprint', function () { document.documentElement.classList.remove('fg-printing'); document.documentElement.classList.remove('fg-print-fit'); });
+    APP.fgPrinted = function () { document.documentElement.classList.remove('fg-printing'); document.documentElement.classList.remove('fg-print-fit'); document.documentElement.classList.remove('fg-shot'); };   /* the apps call this when their print screen closes */
     APP.views.fingering = {
       show: function () { fgShown = true; fgOptions(); if (fgDirty) fgRender(); fgSys = -1; fgHead(true); if (APP.fgZoomUi) APP.fgZoomUi(); },
       hide: function () {
