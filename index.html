@@ -2646,7 +2646,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.56" data-build="20261202-185612" data-cache="violin-toolkit-test-"><span>Version 1.56-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.56" data-build="20261202-190304" data-cache="violin-toolkit-test-"><span>Version 1.56-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -3050,8 +3050,7 @@ function noteGate() {
   var A4S = [440, 442];
   var a4 = APP.a4, mode = 'violin';
   try {
-    var sm = localStorage.getItem('vt-mode');
-    if (sm === 'violin' || sm === 'chromatic') mode = sm;
+    localStorage.removeItem('vt-mode');   /* Violin / Chromatic is not kept (Trix): every load starts in Violin */
   } catch (e) {}
 
   function $(id) { return document.getElementById(id); }
@@ -3451,7 +3450,6 @@ function noteGate() {
     mode = m;
     mv.setAttribute('aria-pressed', m === 'violin' ? 'true' : 'false');
     mc.setAttribute('aria-pressed', m === 'chromatic' ? 'true' : 'false');
-    try { localStorage.setItem('vt-mode', m); } catch (e) {}
     if (last) setFreq(last); else mark(-1, false);
   }
   mv.addEventListener('click', function () { setMode('violin'); });
@@ -3477,7 +3475,7 @@ function noteGate() {
   }
   APP.views.tuner = {
     show: function () { appTurn(true); fit(); startMic(true); },
-    hide: function () { appTurn(false); stopTone(); if (running) stopMic(); setStatus(''); setIdle(); }
+    hide: function () { appTurn(false); stopTone(); if (running) stopMic(); setStatus(''); setIdle(); setMode('violin'); }   /* Chromatic lasts only while the tuner is open (Trix) */
   };
 })();
 </script>
