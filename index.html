@@ -2619,6 +2619,11 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       <button type="button" role="radio" aria-checked="false" data-flash="on">On</button>
       <button type="button" role="radio" aria-checked="false" data-flash="off">Off</button>
     </div>
+    <h3 id="lblDial" hidden>Dial click</h3>
+    <div class="segc two" role="radiogroup" aria-labelledby="lblDial" id="segDial" hidden>
+      <button type="button" role="radio" aria-checked="false" data-dial="on">On</button>
+      <button type="button" role="radio" aria-checked="false" data-dial="off">Off</button>
+    </div>
     <h3 id="lblUse">Practice time</h3>
     <button type="button" class="howto-btn" id="openUsage" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V7"/><path d="M17 16v-6"/></svg><span class="use-days">Practised on 0 days</span></button>
     <h3 id="lblApp">Appearance</h3>
@@ -2652,7 +2657,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-075533" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-085914" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -2872,7 +2877,8 @@ APP.digitRatio = function (font) {
   return (APP.digitRatio.c[font] = r);
 };
 APP.TS_FONT = "'Times New Roman', 'Noto Serif', 'DejaVu Serif', Georgia, serif";
-try { APP.flash = localStorage.getItem('violin-flash') !== 'off'; } catch (e) { APP.flash = true; }   /* beat flash is on unless turned off */
+try { APP.flash = localStorage.getItem('violin-flash') !== 'off'; } catch (e) { APP.flash = true; }
+try { APP.dialClick = localStorage.getItem('violin-dialclick') !== 'off'; } catch (e) { APP.dialClick = true; }   /* iPad: a faint click per BPM step on the metronome dial (no haptics), on unless turned off */   /* beat flash is on unless turned off */
 APP.keysAll = false;   /* the key list is always folded: one button opens the 24 keys (Trix: no longer a setting) */
 try { APP.autoUpd = localStorage.getItem('violin-autoupdate') !== 'off'; } catch (e) { APP.autoUpd = true; }   /* look for a new version on opening unless turned off */   /* fingerboard keys folded into one button unless set to All */
 /* iPhones and iPads on silent (the ring/silent switch) mute a page's sound. iOS 16.4+ lets it play like a
@@ -4825,7 +4831,20 @@ function noteGate() {
     var r = dial.getBoundingClientRect(), k = 300 / r.width;
     return Math.atan2((e.clientX - r.left) * k - CX, -((e.clientY - r.top) * k - CY)) * 180 / Math.PI;
   }
+  /* iPad (Trix, 1.57): no vibration motor, so each BPM step is a faint click instead; Settings > Dial click turns it off */
+  var PAD = /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function dialClick() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (ctx && window.APP && APP.renew(ctx)) { if (playing) return; ctx = null; }
+    if (!ctx) { if (window.APP) APP.playThroughSilent(); ctx = new AC(); if (window.APP) APP.made(ctx); }
+    if (ctx.state !== 'running') { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+    var t = ctx.currentTime + 0.005, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = 2400;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.03);
+  }
   function detent() {
+    if (PAD) { if (!window.APP || APP.dialClick !== false) try { dialClick(); } catch (x) {} return; }
     try { if (window.VTiOSApp && window.webkit && webkit.messageHandlers.vt) { webkit.messageHandlers.vt.postMessage({ tick: true }); return; } } catch (x) {}
     try { if (navigator.vibrate && location.hostname !== 'appassets.androidplatform.net') navigator.vibrate(4); } catch (x) {}
   }
@@ -9836,6 +9855,8 @@ function noteGate() {
   var segA4 = document.getElementById('segA4'), segTemper = document.getElementById('segTemper');
   var segApp = document.getElementById('segApp'), swatches = document.getElementById('swatches');
   var segFlash = document.getElementById('segFlash');
+  var segDial = document.getElementById('segDial');
+  if (/iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) { segDial.hidden = false; document.getElementById('lblDial').hidden = false; }   /* iPad only: iPhones and Android phones feel the dial */
   var segUpd = document.getElementById('segUpd');
   var openBtn = document.getElementById('openSettings');
   function syncSheet() {
@@ -9848,6 +9869,7 @@ function noteGate() {
     Array.prototype.forEach.call(segApp.children, function (b) { b.setAttribute('aria-checked', b.dataset.mode === THEME.mode ? 'true' : 'false'); });
     Array.prototype.forEach.call(swatches.children, function (b) { b.setAttribute('aria-checked', b.dataset.accent === THEME.accent ? 'true' : 'false'); });
     Array.prototype.forEach.call(segFlash.children, function (b) { b.setAttribute('aria-checked', (b.dataset.flash === 'on') === APP.flash ? 'true' : 'false'); });
+    Array.prototype.forEach.call(segDial.children, function (b) { b.setAttribute('aria-checked', (b.dataset.dial === 'on') === APP.dialClick ? 'true' : 'false'); });
     Array.prototype.forEach.call(segUpd.children, function (b) { b.setAttribute('aria-checked', (b.dataset.upd === 'on') === APP.autoUpd ? 'true' : 'false'); });
   }
   var opener = openBtn;   /* the gear in the app bar, or the one on the start overlay */
@@ -10142,6 +10164,12 @@ function noteGate() {
     var b = e.target.closest('button'); if (!b) return;
     APP.flash = b.dataset.flash === 'on';
     try { localStorage.setItem('violin-flash', APP.flash ? 'on' : 'off'); } catch (err) {}
+    syncSheet();
+  });
+  segDial.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    APP.dialClick = b.dataset.dial === 'on';
+    try { localStorage.setItem('violin-dialclick', APP.dialClick ? 'on' : 'off'); } catch (err) {}
     syncSheet();
   });
   segUpd.addEventListener('click', function (e) {
@@ -10857,7 +10885,7 @@ function noteGate() {
     'Tune G · D · A · E with your microphone': '用麦克风为 G · D · A · E 调音',
     'Find and play notes in each position': '查找并弹奏各把位的音',
     'Keep steady time at any tempo': '以任意速度保持稳定节拍',
-    'Language': '语言', 'Beat flash': '节拍闪屏', 'Appearance': '外观', 'Light': '浅色', 'Dark': '深色', 'Automatic': '自动', 'Colour': '颜色',
+    'Language': '语言', 'Beat flash': '节拍闪屏', 'Dial click': '转盘提示音', 'Appearance': '外观', 'Light': '浅色', 'Dark': '深色', 'Automatic': '自动', 'Colour': '颜色',
     'Calm teal': '静谧青', 'Sage green': '鼠尾草绿', 'Slate blue': '石板蓝', 'Soft violet': '柔紫', 'Classic': '经典',
     /* fingerboard */
     'Violin fingerboard': '小提琴指板', 'Position': '把位',
