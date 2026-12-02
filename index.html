@@ -1425,6 +1425,12 @@ html.fg-shot .fg-page { width: 595.28px !important; height: 841.89px !important;
 
 /* Pages: a gap between the tune picker and the page (the Fingerings bar between them is hidden here; Trix) */
 #view-playalong > .fg-row { margin-bottom: 12px; }
+/* Import and Export side by side in the tune row, icons only (Trix); the words stay for screen readers (font-size 0) */
+#view-playalong > .fg-row .mp-import, #view-playalong > .fg-row .fg-pdf { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; gap: 0; font-size: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--fg); cursor: pointer; }
+#view-playalong > .fg-row .mp-import svg, #view-playalong > .fg-row .fg-pdf svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#view-playalong > .fg-row .fg-pdf.ready { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+#view-playalong > .fg-row .fg-pdf:disabled { opacity: .4; cursor: default; }
+#view-playalong > .fg-row .fg-pdf:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* per-note marks (Trix): a disc behind each notehead; the legend's swatches are discs too */
 .pa-nm { cursor: pointer; }
@@ -2172,7 +2178,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
   <div class="mp-row fg-row">
     <label class="mp-song"><span class="mp-vh">Tune</span><select id="fgSong"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></label>
     <button type="button" class="mp-del" id="fgDel" aria-label="Delete this file" title="Delete this file" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5M14 11v5"/></svg></button>
-    <button type="button" class="mp-import" id="fgImport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>Import</button>
+    <button type="button" class="mp-import" id="fgImport" title="Import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>Import</button>
   </div>
   <div class="fg-bar">
     <p class="fg-note">Violin Toolkit has marked the fingerings, strings and positions automatically and can make mistakes.</p>
@@ -2636,7 +2642,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.56" data-build="20261202-164312" data-cache="violin-toolkit-test-"><span>Version 1.56-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.56" data-build="20261202-184819" data-cache="violin-toolkit-test-"><span>Version 1.56-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -8766,6 +8772,7 @@ function noteGate() {
     function fgButton(ready) {
       var zh = window.I18N && I18N.lang === 'zh', t = fgPdf.lastChild;
       if (t && t.nodeType === 3) t.textContent = ready ? (zh ? '分享 PDF' : 'Share PDF') : (zh ? '导出' : 'Export');
+      fgPdf.classList.toggle('ready', !!ready);   /* Play-along shows the icon only: the ready step is marked by colour */
     }
     var STYLE_PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'opacity', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'letter-spacing'];
     function pageSvgText(svgEl, fontCss) {
@@ -9666,6 +9673,8 @@ function noteGate() {
   /* the tune row (picker + Import) sits at the top of Play-along, above Pages | Live (Trix); back in Fingerings when it is left */
   var fgRowEl = document.querySelector('#view-fingering .fg-row'), fgRowHome = document.createComment('fg-row');
   if (fgRowEl) fgRowEl.parentNode.insertBefore(fgRowHome, fgRowEl);
+  var fgPdfHome = document.createComment('fg-pdf');
+  if ($('fgPdf')) $('fgPdf').parentNode.insertBefore(fgPdfHome, $('fgPdf'));
   /* the floating controls (Trix): slower / faster, the Mixer (no vibrato switch), A–B, fingerings shown, full screen (Live), lent by
      the player while Play-along shows and given back when it is left; each keeps a placeholder where it lives */
   paLent = ['mpSlower', '.mp-speed', 'mpFaster', 'mpMix', 'mpMixPop', 'mpAB', 'mpABPop', '.mp-lvwrap', 'mpFull'].map(function (q) {
@@ -9694,6 +9703,9 @@ function noteGate() {
     paLend(on);
     if (!fgRowEl) return;
     if (on) $('view-playalong').insertBefore(fgRowEl, $('pa')); else fgRowHome.parentNode.insertBefore(fgRowEl, fgRowHome.nextSibling);
+    /* Export (the Fingerings PDF) sits next to Import in the tune row here, both as icons only (Trix); back in its bar after */
+    var pdf = $('fgPdf');
+    if (pdf && on) fgRowEl.appendChild(pdf); else if (pdf && fgPdfHome.parentNode) fgPdfHome.parentNode.insertBefore(pdf, fgPdfHome.nextSibling);
   }
   APP.views.playalong = {
     show: function () { paRowUp(true); if (APP.fgZoomStep) paZoomUi(APP.fgZoomStep()); paOn = true; bg = false; appCall('rotate', false); paLayout(); paTickMarks(); if (paRes) paShowResult(); },
