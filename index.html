@@ -1343,6 +1343,9 @@ html.fg-shot .fg-page { width: 595.28px !important; height: 841.89px !important;
 }
 #view-fingering .fg-fitbar .fg-mini, #view-fingering .fg-fitbar .fg-play { flex: 0 0 auto; }   /* no squeezing below the set size */
 #fgPages { touch-action: pan-x pan-y; }   /* two-finger zoom is the pages' own (midi.js), not the browser's */
+#view-fingering .fg-szbtn[data-sz="small"] svg { width: 11px; height: 11px; margin: 0; }
+#view-fingering .fg-szbtn[data-sz="medium"] svg { width: 15px; height: 15px; margin: 0; }
+#view-fingering .fg-szbtn[data-sz="large"] svg { width: 20px; height: 20px; margin: 0; }
 
 /* ---- play-along ---- */
 /* Play-along (跟音练习): the take bar over the pages or the live view, the headphone gate, the result */
@@ -1617,7 +1620,10 @@ html.fg-printing .shell:not([data-view="playalong"]) .pa-bt { display: none !imp
 .pa-float .szg { font: 700 11px/1 'DM Mono', ui-monospace, monospace; align-self: flex-end; margin-bottom: 9px; }
 .pa-float .pa-szbtn[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .pa-float.live .pa-szwrap { display: none; }   /* the note size is the pages' (Trix 1.57): not in Live */
-#paFloat .pa-szmenu { left: 0; right: auto; }   /* the button is at the bar's left: the menu opens rightwards */
+#paFloat .pa-szmenu { left: 0; right: auto; }
+.pa-float .pa-szbtn[data-sz="small"] svg { width: 12px; height: 12px; margin: 0; }
+.pa-float .pa-szbtn[data-sz="medium"] svg { width: 16px; height: 16px; margin: 0; }
+.pa-float .pa-szbtn[data-sz="large"] svg { width: 22px; height: 22px; margin: 0; }   /* the button is at the bar's left: the menu opens rightwards */
 /* the shadow drawn as the written note's value (Trix): hollow heads, flags in the timing colour */
 .pa-sd.hollow { fill: none !important; stroke-width: 2.4; opacity: .85; }
 .pa-sd.hollow.ok { stroke: #23963a; } .pa-sd.hollow.amber { stroke: #d68a00; } .pa-sd.hollow.red { stroke: #d23b2f; }
@@ -2675,7 +2681,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-171850" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-172746" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -8325,7 +8331,8 @@ function noteGate() {
         all.forEach(function (b) { b.setAttribute('aria-checked', (b.dataset.lv ? b.dataset.lv === lv : b.dataset.sz === sz) ? 'true' : 'false'); });
         var lab;
         if (all[0] && all[0].dataset.sz) {   /* the note-size button (Trix 1.57: in the zoom buttons' place): A S M L / 自 小 中 大 */
-          $(glyphId).textContent = (zh ? { auto: '自', small: '小', medium: '中', large: '大' } : { auto: 'A', small: 'S', medium: 'M', large: 'L' })[sz];
+          $(glyphId).textContent = sz === 'auto' ? 'A' : '';   /* Trix: a note with A for Auto; otherwise the note itself is small, medium or large (both languages) */
+          btn.dataset.sz = sz;
           lab = (zh ? '音符大小：' : 'Note size: ') + (zh ? { auto: '自动', small: '小', medium: '中', large: '大' } : { auto: 'Auto', small: 'Small', medium: 'Medium', large: 'Large' })[sz];
         } else {
           $(glyphId).textContent = GLYPH[lv];
