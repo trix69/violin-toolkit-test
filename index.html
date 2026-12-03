@@ -2661,7 +2661,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-162941" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-163218" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -2758,7 +2758,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
   <div class="sheet-card" id="updCard" tabindex="-1">
     <h2 id="updTitle">New version</h2>
     <p class="upd-msg" id="updMsg"></p>
-    <p class="upd-note" id="updNote">Your settings and practice time are kept.</p>
+    <p class="upd-note" id="updNote">Your settings, practice time and imported pieces are kept.</p>
     <div class="upd-prog" id="updProg" hidden><div class="upd-bar" id="updBar" role="progressbar" aria-label="Update progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="updFill"></i></div><span class="upd-pct" id="updPct" translate="no">0%</span></div>
     <div class="upd-row">
       <button type="button" class="upd-later" id="updLater">Later</button>
@@ -10418,7 +10418,7 @@ function noteGate() {
       pending = j; offered = j.build || j.version;
       document.getElementById('updMsg').textContent = STORE ? 'Version ' + j.version + ' is available.' : APK ? 'Version ' + j.version + ' is available. Download the new Android app from the website to update.' : 'Version ' + j.version + ' is ready. Update now?';
       if (STORE) { updNow.textContent = PLAY ? 'Update in Google Play' : 'Update on the App Store'; }
-      else if (APK) { updNow.textContent = 'Download'; document.getElementById('updNote').textContent = 'Install it over this app: your settings and practice time are kept.'; }
+      else if (APK) { updNow.textContent = 'Download'; document.getElementById('updNote').textContent = 'Install it over this app: your settings, practice time and imported pieces are kept.'; }
       updOpener = document.activeElement;
       upd.hidden = false;
       window.addEventListener('keydown', onUpdKey, true);
@@ -10942,7 +10942,7 @@ function noteGate() {
     /* chrome */
     'Skip to content': '跳到内容',
     'Tools': '工具', 'Switch tool': '切换工具', 'Settings': '设置', 'Done': '完成', 'Check for updates': '检查更新', 'Checking…': '正在检查…', 'Up to date': '已是最新版本', 'Can’t check while offline': '离线时无法检查',
-    'Automatic update check': '自动检查更新', 'New version': '新版本', 'Later': '以后再说', 'Update': '更新', 'Download': '下载', 'Install it over this app: your settings and practice time are kept.': '直接覆盖安装即可：设置和练习时间都会保留。', 'Your settings and practice time are kept.': '设置和练习时间都会保留。',
+    'Automatic update check': '自动检查更新', 'New version': '新版本', 'Later': '以后再说', 'Update': '更新', 'Download': '下载', 'Install it over this app: your settings, practice time and imported pieces are kept.': '直接覆盖安装即可：设置、练习时间和导入的曲谱都会保留。', 'Your settings, practice time and imported pieces are kept.': '设置、练习时间和导入的曲谱都会保留。',
     'Fingerboard': '指板', 'Tuner': '调音器', 'Metronome': '节拍器',
     'Violin Toolkit': '小提琴工具箱',
     'What would you like to start with?': '想从哪个工具开始？',
