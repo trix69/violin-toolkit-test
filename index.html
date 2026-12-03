@@ -1320,9 +1320,6 @@ html.fg-shot .fg-page { width: 595.28px !important; height: 841.89px !important;
 #view-fingering .fg-fitbar .fg-play svg { width: 18px; height: 18px; }
 #view-fingering .fg-szbtn { display: inline-flex; align-items: center; justify-content: center; }
 #view-fingering .fg-szbtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; margin-right: -2px; }
-#view-fingering .fg-szbtn .szg { font: 700 10px/1 'DM Mono', ui-monospace, monospace; align-self: flex-end; margin-bottom: 8px; }
-#view-fingering .fg-szbtn[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-#view-fingering .fg-szwrap .fg-lvmenu { left: 0; right: auto; }   /* at the bar's left: opens rightwards */
 #view-fingering .fg-fitbar .mp-mixpop, #view-fingering .fg-fitbar .mp-abpop { pointer-events: auto; top: calc(100% + 10px); bottom: auto; left: auto; right: 0; transform: none; }
 #view-fingering .fg-fitbar .fg-lvmenu { bottom: auto; top: calc(100% + 10px); }
 @media (max-width: 420px) {   /* a phone: ten buttons in one row */
@@ -1623,10 +1620,7 @@ html.fg-printing .shell:not([data-view="playalong"]) .pa-bt { display: none !imp
 .pa-szwrap { position: relative; display: inline-flex; }
 .pa-float .pa-szbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0; }
 .pa-float .pa-szbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; margin-right: -2px; }
-.pa-float .szg { font: 700 11px/1 'DM Mono', ui-monospace, monospace; align-self: flex-end; margin-bottom: 9px; }
-.pa-float .pa-szbtn[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .pa-float.live .pa-szwrap { display: none; }   /* the note size is the pages' (Trix 1.57): not in Live */
-#paFloat .pa-szmenu { left: 0; right: auto; }
 .pa-float .pa-szbtn[data-sz="small"] svg { width: 12px; height: 12px; margin: 0; }
 .pa-float .pa-szbtn[data-sz="medium"] svg { width: 16px; height: 16px; margin: 0; }
 .pa-float .pa-szbtn[data-sz="large"] svg { width: 22px; height: 22px; margin: 0; }   /* the button is at the bar's left: the menu opens rightwards */
@@ -2143,7 +2137,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
     </div>
   </div>
 </div>
-<div class="pa-float" id="paFloat" role="toolbar" aria-label="Playback"><span class="pa-szwrap"><button type="button" class="mp-btn pa-szbtn" id="paSzBtn" aria-haspopup="true" aria-expanded="false" aria-controls="paSzMenu" aria-label="Note size" title="Note size" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="17" rx="4.2" ry="3.2" transform="rotate(-20 9 17)" fill="currentColor" stroke="none"/><path d="M12.8 15.6V4.5c2.2 1.6 4.6 2.4 5.6 5"/></svg><span class="szg" id="paSzGlyph"></span></button><span class="mp-lvmenu pa-szmenu" id="paSzMenu" role="menu" aria-label="Note size" hidden><button type="button" role="menuitemradio" aria-checked="false" data-sz="small">Small notes</button><button type="button" role="menuitemradio" aria-checked="true" data-sz="medium">Medium notes</button><button type="button" role="menuitemradio" aria-checked="false" data-sz="large">Large notes</button></span></span></div>
+<div class="pa-float" id="paFloat" role="toolbar" aria-label="Playback"><span class="pa-szwrap"><button type="button" class="mp-btn pa-szbtn" id="paSzBtn" aria-label="Note size" title="Note size" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="17" rx="4.2" ry="3.2" transform="rotate(-20 9 17)" fill="currentColor" stroke="none"/><path d="M12.8 15.6V4.5c2.2 1.6 4.6 2.4 5.6 5"/></svg></button></span></div>
 <div class="pa-tip" id="paCard" role="dialog" aria-labelledby="paCardN" hidden>
   <div class="pa-tip-card" id="paCardC" tabindex="-1">
     <div class="pa-tip-head"><b id="paCardN"></b><small id="paCardT"></small></div>
@@ -2218,7 +2212,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
   </div>
   <p class="mp-msg" id="fgMsg" role="status" hidden></p>
   <div class="fg-flash" id="fgFlash" aria-hidden="true" hidden></div>
-  <div class="fg-fitbar" role="toolbar" aria-label="Playback"><div class="fg-lvwrap fg-szwrap"><button type="button" class="fg-mini fg-szbtn" id="fgSzBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fgSzMenu" aria-label="Note size" title="Note size" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="17" rx="4.2" ry="3.2" transform="rotate(-20 9 17)" fill="currentColor" stroke="none"/><path d="M12.8 15.6V4.5c2.2 1.6 4.6 2.4 5.6 5"/></svg><span class="szg" id="fgSzGlyph"></span></button><div class="fg-lvmenu" id="fgSzMenu" role="menu" aria-label="Note size" hidden><button type="button" role="menuitemradio" aria-checked="false" data-sz="small">Small notes</button><button type="button" role="menuitemradio" aria-checked="true" data-sz="medium">Medium notes</button><button type="button" role="menuitemradio" aria-checked="false" data-sz="large">Large notes</button></div></div><div class="fgx" id="fgx"><button type="button" class="fg-mini" data-for="mpStart" aria-label="Back to start" title="Back to start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path d="M18 5.5v13L8.5 12z" fill="currentColor"/></svg></button><button type="button" class="fg-mini" data-for="mpSlower" aria-label="Slower" title="Slower">−</button></div><button type="button" class="fg-play" id="fgPlay" aria-label="Play" title="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13"/></svg></button><div class="fgx" id="fgx2"><button type="button" class="fg-mini" data-for="mpFaster" aria-label="Faster" title="Faster">+</button><button type="button" class="fg-mini fgx-mix" data-for="mpMix" aria-expanded="false" aria-label="Mixer" title="Mixer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="3.5" y="13" width="5" height="3" rx="1" fill="currentColor"/><rect x="9.5" y="7" width="5" height="3" rx="1" fill="currentColor"/><rect x="15.5" y="11" width="5" height="3" rx="1" fill="currentColor"/></svg></button><button type="button" class="fg-mini" data-for="mpLoop" aria-pressed="false" aria-label="Loop" title="Loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M20 6H8a4 4 0 0 0-4 4v1"/><path d="M7 21l-3-3 3-3"/><path d="M4 18h12a4 4 0 0 0 4-4v-1"/></svg></button><button type="button" class="fg-mini fgx-ab" data-for="mpAB" aria-pressed="false" aria-expanded="false" aria-label="Repeat a passage (A–B)" title="Repeat a passage (A–B)" translate="no">A–B</button></div><div class="fg-lvwrap"><button type="button" class="fg-mini fg-lvbtn" id="fgLvBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fgLvMenu" aria-label="Fingerings shown" title="Fingerings shown" translate="no"><span id="fgLvGlyph">123</span></button><div class="fg-lvmenu" id="fgLvMenu" role="menu" aria-label="Fingerings shown" hidden><button type="button" role="menuitemradio" aria-checked="true" data-lv="full">Full fingerings</button><button type="button" role="menuitemradio" aria-checked="false" data-lv="medium">Medium fingerings</button><button type="button" role="menuitemradio" aria-checked="false" data-lv="minimum">Minimum fingerings</button></div></div></div>
+  <div class="fg-fitbar" role="toolbar" aria-label="Playback"><div class="fg-lvwrap fg-szwrap"><button type="button" class="fg-mini fg-szbtn" id="fgSzBtn" aria-label="Note size" title="Note size" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="17" rx="4.2" ry="3.2" transform="rotate(-20 9 17)" fill="currentColor" stroke="none"/><path d="M12.8 15.6V4.5c2.2 1.6 4.6 2.4 5.6 5"/></svg></button></div><div class="fgx" id="fgx"><button type="button" class="fg-mini" data-for="mpStart" aria-label="Back to start" title="Back to start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path d="M18 5.5v13L8.5 12z" fill="currentColor"/></svg></button><button type="button" class="fg-mini" data-for="mpSlower" aria-label="Slower" title="Slower">−</button></div><button type="button" class="fg-play" id="fgPlay" aria-label="Play" title="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13"/></svg></button><div class="fgx" id="fgx2"><button type="button" class="fg-mini" data-for="mpFaster" aria-label="Faster" title="Faster">+</button><button type="button" class="fg-mini fgx-mix" data-for="mpMix" aria-expanded="false" aria-label="Mixer" title="Mixer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="3.5" y="13" width="5" height="3" rx="1" fill="currentColor"/><rect x="9.5" y="7" width="5" height="3" rx="1" fill="currentColor"/><rect x="15.5" y="11" width="5" height="3" rx="1" fill="currentColor"/></svg></button><button type="button" class="fg-mini" data-for="mpLoop" aria-pressed="false" aria-label="Loop" title="Loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M20 6H8a4 4 0 0 0-4 4v1"/><path d="M7 21l-3-3 3-3"/><path d="M4 18h12a4 4 0 0 0 4-4v-1"/></svg></button><button type="button" class="fg-mini fgx-ab" data-for="mpAB" aria-pressed="false" aria-expanded="false" aria-label="Repeat a passage (A–B)" title="Repeat a passage (A–B)" translate="no">A–B</button></div><div class="fg-lvwrap"><button type="button" class="fg-mini fg-lvbtn" id="fgLvBtn" aria-haspopup="true" aria-expanded="false" aria-controls="fgLvMenu" aria-label="Fingerings shown" title="Fingerings shown" translate="no"><span id="fgLvGlyph">123</span></button><div class="fg-lvmenu" id="fgLvMenu" role="menu" aria-label="Fingerings shown" hidden><button type="button" role="menuitemradio" aria-checked="true" data-lv="full">Full fingerings</button><button type="button" role="menuitemradio" aria-checked="false" data-lv="medium">Medium fingerings</button><button type="button" role="menuitemradio" aria-checked="false" data-lv="minimum">Minimum fingerings</button></div></div></div>
   <div class="fg-pages mp-score" id="fgPages" translate="no" aria-label="Fingered violin part"></div>
 </div>
 
@@ -2685,7 +2679,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-174245" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.57" data-build="20261203-180333" data-cache="violin-toolkit-test-"><span>Version 1.57-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -8307,7 +8301,7 @@ function noteGate() {
   var PG_SIZES = { small: 0.62, medium: 0.78, large: 0.95 }, PG_SIZE = 'medium', PG_DRAWN = 'medium';   /* auto (the default, Trix): Small, or bigger for a piece shorter than a page; PG_DRAWN: the size drawn */
   try { var sz0 = localStorage.getItem('violin-fg-size'); if (PG_SIZES[sz0]) PG_SIZE = sz0;   /* 'auto' (a test build before 1.57, removed by Trix): Medium */ } catch (e) {}
   var PG_W = 794, PG_H = 1123, PG_M = 57, PG_K = PG_SIZES[PG_SIZE], SYS_H = BOT + 46, FG_IND = 60;   /* FG_IND: the first system's indent, in score units (~10 mm) */   /* A4 at 96 px per inch, 15 mm margins; score at 64 % (a 5.8 mm staff) */
-  var fgBusyEl = null;
+  var fgBusyEl = null, fgSzPend = false;
   function fgBusy(on) {   /* 'Updating the note size…' over the pages while they are laid out again */
     if (!fgBusyEl) { fgBusyEl = document.createElement('div'); fgBusyEl.className = 'fg-busy'; fgBusyEl.setAttribute('role', 'status'); fgBusyEl.hidden = true; document.body.appendChild(fgBusyEl); }
     if (on) fgBusyEl.innerHTML = '<i aria-hidden="true"></i>' + (window.I18N && I18N.lang === 'zh' ? '正在调整音符大小…' : 'Updating the note size…');
@@ -8322,7 +8316,10 @@ function noteGate() {
     if (song && fgShown) {
       /* laying the pages out again takes a moment on a phone (Trix): a notice shows first, the work starts once it is drawn */
       fgBusy(true);
+      if (fgSzPend) return PG_SIZE;   /* taps in quick succession: one re-draw, at the size reached */
+      fgSzPend = true;
       requestAnimationFrame(function () { setTimeout(function () {
+        fgSzPend = false;
         var h0 = fgPages.scrollHeight, f = h0 ? -fgPages.getBoundingClientRect().top / h0 : 0;   /* how far down the pages the window is, kept as a share */
         try { fgRender(); if (APP.paRedraw) APP.paRedraw(); } finally { fgBusy(false); }
         if (h0 && f > 0) window.scrollTo(0, fgPages.getBoundingClientRect().top + window.scrollY + f * fgPages.scrollHeight);
@@ -8344,14 +8341,8 @@ function noteGate() {
         var lv = APP.fgLevel(), sz = APP.fgSize(), zh = window.I18N && I18N.lang === 'zh';
         all.forEach(function (b) { b.setAttribute('aria-checked', (b.dataset.lv ? b.dataset.lv === lv : b.dataset.sz === sz) ? 'true' : 'false'); });
         var lab;
-        if (all[0] && all[0].dataset.sz) {   /* the note-size button (Trix 1.57: in the zoom buttons' place): A S M L / 自 小 中 大 */
-          $(glyphId).textContent = '';   /* Trix: the note itself is small, medium or large (both languages) */
-          btn.dataset.sz = sz;
-          lab = (zh ? '音符大小：' : 'Note size: ') + (zh ? { small: '小', medium: '中', large: '大' } : { small: 'Small', medium: 'Medium', large: 'Large' })[sz];
-        } else {
-          $(glyphId).textContent = GLYPH[lv];
-          lab = (zh ? '显示的指法：' : 'Fingerings shown: ') + (zh ? { full: '全部', medium: '中等', minimum: '最少' } : { full: 'Full', medium: 'Medium', minimum: 'Minimum' })[lv];
-        }
+        $(glyphId).textContent = GLYPH[lv];
+        lab = (zh ? '显示的指法：' : 'Fingerings shown: ') + (zh ? { full: '全部', medium: '中等', minimum: '最少' } : { full: 'Full', medium: 'Medium', minimum: 'Minimum' })[lv];
         btn.setAttribute('aria-label', lab); btn.title = lab;
       }
       function open(on, focusIt) {
@@ -8374,8 +8365,19 @@ function noteGate() {
     APP.fgLvUi = function () { uis.forEach(function (f) { f(); }); };
     setup('fgLvBtn', 'fgLvMenu', 'fgLvGlyph');
     setup('mpLvBtn', 'mpLvMenu', 'mpLvGlyph');
-    setup('fgSzBtn', 'fgSzMenu', 'fgSzGlyph');   /* note size: Fingerings' pill and Play-along's Pages bar */
-    setup('paSzBtn', 'paSzMenu', 'paSzGlyph');
+    /* the note-size button (Trix 1.57): no menu; each press goes Small -> Medium -> Large -> Small. The note drawn on it
+       is small, medium or large; its label names the size */
+    ['fgSzBtn', 'paSzBtn'].forEach(function (id) {
+      var btn = $(id); if (!btn) return;
+      function ui() {
+        var sz = APP.fgSize(), zh = window.I18N && I18N.lang === 'zh';
+        btn.dataset.sz = sz;
+        var lab = (zh ? '音符大小：' : 'Note size: ') + (zh ? { small: '小', medium: '中', large: '大' } : { small: 'Small', medium: 'Medium', large: 'Large' })[sz];
+        btn.setAttribute('aria-label', lab); btn.title = lab;
+      }
+      btn.addEventListener('click', function (e) { e.stopPropagation(); APP.fgSize({ small: 'medium', medium: 'large', large: 'small' }[APP.fgSize()]); });
+      uis.push(ui); ui();
+    });
     document.addEventListener('i18n', function () { APP.fgLvUi(); });
   })();
   function fgSync() { fgOptions(); var cur = songs[+songSel.value]; $('fgDel').hidden = !(cur && cur.kept); fgDirty = true; if (APP.fgReset) APP.fgReset(); if (fgShown) fgRender(); }
