@@ -2654,7 +2654,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
           </tbody>
         </table>
         <p class="st-note">Little playing: age and tension wear the strings out before the hours add up. More playing: the windings flatten under your fingers and the tone dulls sooner.</p>
-        <p class="st-note">The app combines both: each string’s type sets its shortest and longest time, and your practice decides where in between. A dull or harsh tone, strings that won’t stay in tune, or fraying mean it’s time, whatever the date. This is a guide from string shops’ and teachers’ experience; string makers give no fixed rule.</p>
+        <p class="st-note">The app combines both: each string’s type sets its shortest and longest time (steel when the type isn’t known), and your practice decides where in between. A dull or harsh tone, strings that won’t stay in tune, or fraying mean it’s time, whatever the date. This is a guide from string shops’ and teachers’ experience; string makers give no fixed rule.</p>
         <p class="st-note">Everything here stays on this device.</p>
       </div>
       <div class="sheet" id="stDlg" role="dialog" aria-modal="true" aria-labelledby="stDlgTitle" hidden>
@@ -2844,7 +2844,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.59" data-build="20261205-232246" data-cache="violin-toolkit-test-"><span>Version 1.59-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.59" data-build="20261205-232744" data-cache="violin-toolkit-test-"><span>Version 1.59-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -5335,14 +5335,15 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
     return y + '-' + pad(m + 1) + '-' + pad(Math.min(p[2], last));
   }
   /* Lifespan by string type (Trix, 1.59): the type sets the shortest and longest life, practice picks where in it:
-     synthetic 3-6 months, steel 6-12, gut 1-3; a type not known counts as synthetic. Practice uses the 120-300 hour
+     synthetic 3-6 months, steel 6-12, gut 1-3. Practice uses the 120-300 hour
      rule (hours of playing a set lasts: synthetic 150, steel 250, gut 60), so little practice reaches the longest
-     time, a lot the shortest. The E string, thin steel in any set, wears about twice as fast: half of everything. */
+     time, a lot the shortest. The E string, thin steel in any set, wears about twice as fast: half of everything.
+     A type not known counts as steel (Trix: the usual beginner / school strings). */
   var CORE = { synthetic: { min: 3, max: 6, hours: 150 }, steel: { min: 6, max: 12, hours: 250 }, gut: { min: 1, max: 3, hours: 60 } };
   var MONTH = 365.25 / 12;
   function profile(core, st) {
-    var c = CORE[core] || CORE.synthetic, k = st === 'E' ? 0.5 : 1;
-    return { core: CORE[core] ? core : 'synthetic', minDays: Math.round(c.min * k * MONTH), maxDays: Math.round(c.max * k * MONTH), hours: c.hours * k };
+    var c = CORE[core] || CORE.steel, k = st === 'E' ? 0.5 : 1;
+    return { core: CORE[core] ? core : 'steel', minDays: Math.round(c.min * k * MONTH), maxDays: Math.round(c.max * k * MONTH), hours: c.hours * k };
   }
   var DEF = { typicalMinutesPerDay: 20 };
   function clamp(v, lo, hi, d) { v = +v; return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
@@ -5392,7 +5393,7 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
   /* the instrument: each install still on it, and the one that is most worn decides the status;
      the earliest due date of any of them is the due date. null when no strings are logged. */
   /* the instrument, string by string (each has its own type and the E its own life); the most worn decides the
-     status, the earliest due date is the due date. o.coreOf(install) -> 'synthetic' | 'steel' | 'gut' (else synthetic).
+     status, the earliest due date is the due date. o.coreOf(install) -> 'synthetic' | 'steel' | 'gut' (else steel).
      null when no strings are logged. */
   function forecast(o) {
     var S = settings(o.settings), today = o.today || key(new Date(o.now == null ? Date.now() : o.now));
@@ -5473,7 +5474,7 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
     'Pick at least one string.': '请至少选一根弦。', 'Enter minutes from 1 to 600.': '请输入 1 到 600 分钟。',
     'Pick a date that isn’t in the future.': '日期不能晚于今天。',
     'Today': '今天', 'Missing': '未记录', 'change date not known': '换弦日期不详',
-    'Other': '其他', 'Brand': '品牌', 'synthetic': '合成芯', 'steel': '钢芯', 'gut': '羊肠芯', 'synthetic (assumed)': '按合成芯计',
+    'Other': '其他', 'Brand': '品牌', 'synthetic': '合成芯', 'steel': '钢芯', 'gut': '羊肠芯', 'steel (assumed)': '按钢芯计',
     'String type (optional)': '琴弦类型（可不填）', 'Not sure': '不确定', 'Changed': '换弦日期', 'Set (optional)': '型号（可不填）', 'Set name': '型号名称'
   };
   function T(s) { return zh() && Z[s] ? Z[s] : s; }
@@ -5516,9 +5517,9 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
   function data() { return D || load(); }
   function inst(id) { return data().instruments.filter(function (i) { return i.id === id; })[0]; }
   function instName(i) { return i && i.name ? i.name : T('My violin'); }
-  /* a string's type (1.59): the catalogue set's core, else the type chosen for an Other set, else not known (counts as synthetic) */
+  /* a string's type (1.59): the catalogue set's core, else the type chosen for an Other set, else not known (counts as steel, Trix) */
   function coreOf(x) { var p = x.productId && prod(x.productId); return p ? p.coreType : x.core || null; }
-  function coreLabel(x) { var c = coreOf(x); return c ? T(c) : T('synthetic (assumed)'); }
+  function coreLabel(x) { var c = coreOf(x); return c ? T(c) : T('steel (assumed)'); }
   function setName(x) { return [x.brand || (x.other ? T('Other') : ''), x.name || (x.setOther ? T('Other') : '')].filter(Boolean).join(' '); }   /* Other with no name typed shows "Other" (Trix) */
   /* the catalogue (src/strings-catalogue.json, built in as STRCAT) and its pictures: drawn here, an envelope with a coiled
      string and the set's short name, in a colour we chose per brand (no makers' photos or artwork) */
@@ -11997,7 +11998,7 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
     '1–2 hours (casual)': '1–2 小时（休闲）', '4–8 hours': '4–8 小时', '9–12 months': '9–12 个月', '3–5 hours': '3–5 小时', '12–20 hours': '12–20 小时', '6–9 months': '6–9 个月',
     '7–10 hours (keen student)': '7–10 小时（用功的学生）', '30–40 hours': '30–40 小时', '3–5 months': '3–5 个月', '15+ hours (advanced)': '15 小时以上（高阶）', '60+ hours': '60 小时以上', '1–3 months': '1–3 个月',
     'Little playing: age and tension wear the strings out before the hours add up. More playing: the windings flatten under your fingers and the tone dulls sooner.': '练得少：在累计足够的演奏时长之前，时间和张力就已让琴弦老化。练得多：缠绕层会在手指下被压平，音色更快变闷。',
-    'The app combines both: each string’s type sets its shortest and longest time, and your practice decides where in between. A dull or harsh tone, strings that won’t stay in tune, or fraying mean it’s time, whatever the date. This is a guide from string shops’ and teachers’ experience; string makers give no fixed rule.': '本应用把两者结合起来：每根弦的类型决定最短和最长使用时间，你的练习量决定落在其中哪里。不论日期，只要音色发闷或刺耳、总是跑音或琴弦起毛，就该换了。这是根据琴弦店和老师经验的参考；琴弦厂商没有固定规定。', 
+    'The app combines both: each string’s type sets its shortest and longest time (steel when the type isn’t known), and your practice decides where in between. A dull or harsh tone, strings that won’t stay in tune, or fraying mean it’s time, whatever the date. This is a guide from string shops’ and teachers’ experience; string makers give no fixed rule.': '本应用把两者结合起来：每根弦的类型决定最短和最长使用时间（类型不明时按钢芯计），你的练习量决定落在其中哪里。不论日期，只要音色发闷或刺耳、总是跑音或琴弦起毛，就该换了。这是根据琴弦店和老师经验的参考；琴弦厂商没有固定规定。', 
  'Practice time is the time the tuner, metronome or another tool is running, the same as Settings › Practice time. The more you practise, the more the due date follows your own playing.': '练习时间是调音器、节拍器或其他工具运行的时间，与“设置 › 练习时间”相同。练得越多，预计换弦日期就越贴合你自己的练习。', 'String tracker': '琴弦记录',
     'A guide only: your ear and your teacher come first.': '仅供参考：请以你的耳朵和老师的意见为准。', 'Practice': '练习',
     'Average a day (last 28 days)': '日均（最近 28 天）', 'Show more': '显示更多',
