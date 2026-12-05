@@ -965,6 +965,77 @@ h1 {
 #symbols .sym-grid b, #symbols .sym-grid small { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 359px) { #symbols .sym-grid b, #symbols .sym-grid small { hyphens: auto; -webkit-hyphens: auto; } #symbols .sym.w, #symbols .sym.r { font-size: 16px; } #symbols .sym.n { font-size: 14px; } #symbols .sym-grid b { font-size: 13px; } }
 
+/* ---- strings ---- */
+/* String Tracker (2026-12-05) */
+#view-strings { color: var(--fg); font-family: var(--font-note); padding-bottom: 40px;
+  --st-fresh: #1d7a46; --st-wear: #9a5a00; --st-due: #b4231a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view-strings { --st-fresh: #5bd08e; --st-wear: #f0b04a; --st-due: #ff7a6e; } }
+:root[data-theme="dark"] #view-strings { --st-fresh: #5bd08e; --st-wear: #f0b04a; --st-due: #ff7a6e; }
+#stPage h3 { margin: 26px 0 10px; font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+#stPage .st-guide { margin: 4px 0 14px; font: 400 14px/1.45 var(--font-note); color: var(--muted); }
+#stPage .st-note { margin: 10px 0 0; font: 400 13px/1.45 var(--font-note); color: var(--muted); }
+#stPage .st-insts { display: grid; gap: 12px; }
+#stPage .st-card { padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+#stPage .st-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#stPage .st-head h4 { margin: 0; font: 700 19px/1.2 var(--font-display); min-width: 0; overflow-wrap: anywhere; }
+#stPage .st-size { font: 500 13px var(--font-mono); color: var(--muted); }
+#stPage .st-badge { margin-left: auto; padding: 3px 10px; border-radius: 999px; font: 700 13px/1.3 var(--font-note); border: 1.5px solid currentColor; }
+#stPage .st-fresh { color: var(--st-fresh); } #stPage .st-wearing { color: var(--st-wear); } #stPage .st-due { color: var(--st-due); }
+#stPage .st-bar { height: 10px; margin: 12px 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 10%, transparent); overflow: hidden; }
+#stPage .st-bar i { display: block; height: 100%; border-radius: inherit; background: currentColor; }
+#stPage .st-line { margin: 4px 0 0; font: 400 14px/1.4 var(--font-note); font-variant-numeric: tabular-nums; }
+#stPage p.st-due { margin: 2px 0 0; color: var(--fg); font: 600 15px/1.4 var(--font-note); }
+#stPage .st-on { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font: 400 14px/1.35 var(--font-note); }
+#stPage .st-on li { display: flex; gap: 8px; align-items: baseline; }
+.st-chips { display: inline-flex; gap: 3px; flex: none; }
+.st-chips b, .st-pick b { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 2px; border-radius: 6px; font: 700 12px var(--font-mono); color: #fff; }
+.st-sE b, b.st-sE { background: #c2412f; } .st-sA b, b.st-sA { background: #a35a00; }
+.st-sD b, b.st-sD { background: #23794a; } .st-sG b, b.st-sG { background: #2f6fb0; }
+#stPage .st-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.st-btn { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--fg); font: 600 15px var(--font-note); cursor: pointer; }
+.st-btn:focus-visible, .st-item:focus-visible, #stPage summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#stPage .st-wide { width: 100%; margin-top: 12px; }
+#stPage .st-actions .st-btn[data-act="strings"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+#stPage .st-hist { margin-top: 10px; }
+#stPage summary { cursor: pointer; padding: 6px 0; font: 500 14px var(--font-note); color: var(--muted); }
+#stPage .st-hist ul, #stPage .st-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.st-item { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--fg); text-align: left; font: 400 14px/1.3 var(--font-note); cursor: pointer; }
+.st-item .st-what { min-width: 0; overflow-wrap: anywhere; }
+.st-item .st-when { color: var(--muted); font-size: 13px; }
+.st-hist .st-item .st-when { grid-column: 2 / 4; }
+#stPage .st-list .st-item { grid-template-columns: 1fr auto auto; }
+.st-item .st-min { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#stPage .st-list { margin-top: 10px; }
+#stPage .st-none { padding: 6px 2px; color: var(--muted); font-size: 14px; }
+#stPage .st-more { width: 100%; margin-top: 8px; }
+#stPage .st-more[hidden] { display: none; }
+#stPage .st-tot { margin-top: 0; }
+#stPage .st-tot .st-avg { grid-column: 1 / -1; }
+#stPage .st-set { display: grid; grid-template-columns: 1fr 96px; gap: 8px 12px; align-items: center; font: 400 15px/1.35 var(--font-note); }
+.st-set input, .st-f input, .st-f select, .st-f textarea { box-sizing: border-box; width: 100%; height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: 400 16px var(--font-note); -webkit-user-select: text; user-select: text; }
+.st-f textarea { height: auto; padding: 8px 10px; resize: vertical; }
+.st-set input:focus-visible, .st-f input:focus-visible, .st-f select:focus-visible, .st-f textarea:focus-visible, .st-check input:focus-visible, .st-pick input:focus-visible + b { outline: 3px solid var(--accent); outline-offset: 1px; }
+/* the add / edit window */
+.st-form .st-f { display: grid; gap: 5px; margin-top: 12px; font: 500 14px var(--font-note); }
+.st-form .st-f > span { color: var(--muted); }
+.st-form .st-check { display: flex; gap: 10px; align-items: center; margin-top: 14px; font: 400 15px/1.35 var(--font-note); }
+.st-form .st-check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.st-pick { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; }
+.st-pick legend { padding: 0; margin-bottom: 6px; font: 500 14px var(--font-note); color: var(--muted); }
+.st-pick label { position: relative; cursor: pointer; }
+.st-pick input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.st-pick b { min-width: 48px; height: 44px; font-size: 17px; border-radius: 12px; opacity: .28; transition: opacity .15s; }
+.st-pick input:checked + b { opacity: 1; }
+.st-form .st-err { min-height: 0; margin: 10px 0 0; color: var(--st-due, #b4231a); font: 600 14px/1.4 var(--font-note); }
+.st-form .st-err:empty { display: none; }
+.st-form .st-del { width: 100%; color: #b4231a; border-color: currentColor; }
+.st-form .st-del.armed { background: #b4231a; color: #fff; }
+.st-form .st-del[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .st-pick b { transition: none; } }
+/* iOS draws a date field at its own minimum width and centres the text: keep it inside the window */
+.st-f input[type="date"] { display: block; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; text-align: left; line-height: 42px; }
+.st-f input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+
 /* ---- midi player ---- */
 /* MIDI player: the score and tune picker above, the fingerboard (#view-board in player mode) below, the
    controls in a bar at the bottom where the position bar usually is */
@@ -1692,6 +1763,7 @@ html.fg-printing .shell:not([data-view="playalong"]) .pa-bt { display: none !imp
 @media (min-width: 900px) {   /* five in a row: a wider card so each name fits on one line (Trix) */
   .launch-card { width: min(100%, 900px); }
   .launch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* seven tools: 3 x 3, the last across */ .launch-grid > :last-child:nth-child(odd) { grid-column: auto; } .launch-grid > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+  .launch-grid:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }   /* eight tools (Strings, 2026-12-05): 2 x 4 */
   .launch-btn b { white-space: nowrap; }
 }
 @media (max-width: 480px) { .launch-btn { padding: 16px 10px; min-height: 0; gap: 6px; } .launch-btn b { font-size: 18px; } .launch-btn span { font-size: 13px; } }
@@ -2065,6 +2137,10 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       <h1><span class="ttl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1.2 6-1 8.5.8 2.5-1.8 5.5-2 8.5-.8v13.2c-3-1.2-6-1-8.5.8-2.5-1.8-5.5-2-8.5-.8z"/><path d="M12 6.3v13.2"/><path d="M16.2 9v5.2"/><ellipse cx="15.2" cy="14.4" rx="1.3" ry="1" fill="currentColor"/></svg></span>Symbols</h1>
       <p class="appsub">Tap for the meaning</p>
     </div>
+    <div id="ttl-strings" hidden>
+      <h1><span class="ttl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3v18M11 3v18M13.5 3v18M16 3v18"/><path d="M6 16.5h12.5"/><path d="M4 21h16"/></svg></span>Strings</h1>
+      <p class="appsub">Practice time and string wear</p>
+    </div>
     <div id="ttl-midi" hidden>
       <h1><span class="ttl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2" fill="currentColor"/><ellipse cx="16.6" cy="15.6" rx="2.6" ry="2" fill="currentColor"/><path d="M9 9.5l10-2"/></svg></span>MIDI Player</h1>
       <p class="appsub" id="ttl-midi-sub"></p>
@@ -2084,6 +2160,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       <button type="button" class="tab" data-view="midi" aria-label="MIDI Player" title="MIDI Player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2" fill="currentColor"/><ellipse cx="16.6" cy="15.6" rx="2.6" ry="2" fill="currentColor"/><path d="M9 9.5l10-2"/></svg></button>
       <button type="button" class="tab" data-view="fingering" aria-label="Fingerings" title="Fingerings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M8.5 14h7M8.5 17h7"/><text x="8.3" y="11.6" font-size="5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">1 3</text></svg></button>
       <button type="button" class="tab" data-view="symbols" aria-label="Symbols" title="Symbols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1.2 6-1 8.5.8 2.5-1.8 5.5-2 8.5-.8v13.2c-3-1.2-6-1-8.5.8-2.5-1.8-5.5-2-8.5-.8z"/><path d="M12 6.3v13.2"/><path d="M16.2 9v5.2"/><ellipse cx="15.2" cy="14.4" rx="1.3" ry="1" fill="currentColor"/></svg></button>
+      <button type="button" class="tab" data-view="strings" aria-label="Strings" title="Strings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3v18M11 3v18M13.5 3v18M16 3v18"/><path d="M6 16.5h12.5"/><path d="M4 21h16"/></svg></button>
       <button type="button" class="tab" data-view="playalong" aria-label="Play-along" title="Play-along"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4"/><path d="M8.5 21.5h7"/></svg></button>
       <button type="button" class="tab" id="switchTool" aria-label="Switch tool" title="Switch tool" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></button>
       <button type="button" class="tab tab-set" id="openSettings" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -2506,6 +2583,43 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
 
   </section>
 
+  <section id="view-strings" aria-label="String tracker" hidden>
+<div class="stpage" id="stPage">
+        <p class="st-guide">A guide only: your ear and your teacher come first.</p>
+        <div class="st-insts" id="stInsts"></div>
+        <button type="button" class="st-btn st-wide" id="stAddInst">Add instrument</button>
+        <h3>Practice</h3>
+        <dl class="usage st-tot">
+          <div><dt>Today</dt><dd id="stToday">0 min</dd></div>
+          <div><dt>Last 7 days</dt><dd id="stWeek">0 min</dd></div>
+          <div class="st-avg"><dt>Average a day (last 28 days)</dt><dd id="stAvg">0 min</dd></div>
+        </dl>
+        <button type="button" class="st-btn st-wide" id="stAddSess">Add practice</button>
+        <ul class="st-list" id="stSess" translate="no"></ul>
+        <button type="button" class="st-btn st-more" id="stMore" hidden>Show more</button>
+        <h3>Forecast</h3>
+        <div class="st-set">
+          <label for="stLife">String life (hours of practice)</label><input type="number" id="stLife" inputmode="numeric" min="100" max="600" step="10">
+          <label for="stAge">Change at least every (months)</label><input type="number" id="stAge" inputmode="numeric" min="1" max="12" step="1">
+          <label for="stTyp">Typical practice a day (minutes)</label><input type="number" id="stTyp" inputmode="numeric" min="1" max="600" step="5">
+        </div>
+        <p class="st-note">Until there’s a week of practice logged, the forecast uses your typical practice a day.</p>
+        <p class="st-note">Everything here stays on this device.</p>
+      </div>
+      <div class="sheet" id="stDlg" role="dialog" aria-modal="true" aria-labelledby="stDlgTitle" hidden>
+        <form class="sheet-card st-form" id="stDlgCard" tabindex="-1" novalidate>
+          <h2 id="stDlgTitle" translate="no"></h2>
+          <div id="stDlgBody" translate="no"></div>
+          <button type="button" class="upd-later st-del" id="stDlgDel" translate="no" hidden></button>
+          <div class="upd-row">
+            <button type="button" class="upd-later" id="stDlgCancel">Cancel</button>
+            <button type="submit" class="sheet-done" id="stDlgSave">Save</button>
+          </div>
+        </form>
+      </div>
+
+  </section>
+
   <section id="view-tuner" aria-label="Violin tuner" hidden>
     <div class="wrap">
   <section class="controls" aria-label="Tuner settings">
@@ -2679,7 +2793,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.58" data-build="20261205-171850" data-cache="violin-toolkit-test-"><span>Version 1.58-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.58" data-build="20261205-184733" data-cache="violin-toolkit-test-"><span>Version 1.58-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -2853,6 +2967,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       <button type="button" class="launch-btn" data-view="fingering"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M8.5 14h7M8.5 17h7"/><text x="8.3" y="11.6" font-size="5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">1 3</text></svg><b>Fingerings</b><span>Marks the violin part with fingerings, exports a PDF</span></button>
       <button type="button" class="launch-btn" data-view="playalong"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4"/><path d="M8.5 21.5h7"/></svg><b>Play-along</b><span>Play a piece to the microphone, see each bar</span></button>
       <button type="button" class="launch-btn" data-view="symbols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1.2 6-1 8.5.8 2.5-1.8 5.5-2 8.5-.8v13.2c-3-1.2-6-1-8.5.8-2.5-1.8-5.5-2-8.5-.8z"/><path d="M12 6.3v13.2"/><path d="M16.2 9v5.2"/><ellipse cx="15.2" cy="14.4" rx="1.3" ry="1" fill="currentColor"/></svg><b>Symbols</b><span>Look up music signs and what they mean</span></button>
+      <button type="button" class="launch-btn" data-view="strings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3v18M11 3v18M13.5 3v18M16 3v18"/><path d="M6 16.5h12.5"/><path d="M4 21h16"/></svg><b>Strings</b><span>Log practice and see when strings are due</span></button>
     </div>
     <button type="button" class="launch-days" id="launchDays" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V7"/><path d="M17 16v-6"/></svg><span class="use-days">Practised on 0 days</span></button>
   </div>
@@ -5143,6 +5258,373 @@ function noteGate() {
   APP.views.symbols = {
     show: function () {},
     hide: function () { closeTip(); endHold(); }
+  };
+})();
+</script>
+<script>
+(function (root) {
+  /* String Tracker forecast (Trix, 2026-12-05): pure functions, no DOM and no storage, so node:test can run
+     them (tools/test/strings-forecast.test.js). Dates are local calendar days written 'YYYY-MM-DD'; day
+     counts come from the calendar date, never from hours elapsed, so a daylight-saving change can't make a
+     day 23 or 25 hours long here. Sessions carry startedAt (ms) and durationMinutes. */
+  var STRINGS = ['E', 'A', 'D', 'G'];
+  function pad(n) { return ('0' + n).slice(-2); }
+  function key(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }   /* a Date or ms -> its local day */
+  function dayOf(t) { return key(new Date(t)); }
+  function parse(k) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || ''); return m ? [+m[1], +m[2] - 1, +m[3]] : null; }
+  function serial(k) { var p = parse(k); return p ? Math.round(Date.UTC(p[0], p[1], p[2]) / 864e5) : NaN; }   /* whole days since 1970 for a calendar day */
+  function fromSerial(n) { var d = new Date(n * 864e5); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function addDays(k, n) { return fromSerial(serial(k) + n); }
+  function diffDays(a, b) { return serial(b) - serial(a); }   /* b - a in calendar days */
+  function addMonths(k, n) {   /* 31 Aug + 6 months = 28 (or 29) Feb: the day is kept, or the month's last day */
+    var p = parse(k), y = p[0], m = p[1] + n;
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return y + '-' + pad(m + 1) + '-' + pad(Math.min(p[2], last));
+  }
+  var DEF = { stringLifeHours: 300, maxAgeMonths: 6, typicalMinutesPerDay: 20 };
+  function clamp(v, lo, hi, d) { v = +v; return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
+  function settings(s) {
+    s = s || {};
+    return { stringLifeHours: clamp(s.stringLifeHours, 100, 600, DEF.stringLifeHours), maxAgeMonths: Math.round(clamp(s.maxAgeMonths, 1, 12, DEF.maxAgeMonths)),
+      typicalMinutesPerDay: clamp(s.typicalMinutesPerDay, 1, 600, DEF.typicalMinutesPerDay) };
+  }
+  /* average practice minutes a day over the 28 days up to today; under 7 days of history (counted from the
+     first session ever logged) the typical figure from Settings stands in */
+  function avgPerDay(sessions, today, typical) {
+    var first = null, sum = 0, from = addDays(today, -27);
+    (sessions || []).forEach(function (s) {
+      var d = dayOf(s.startedAt);
+      if (d > today) return;
+      if (first === null || d < first) first = d;
+      if (d >= from) sum += +s.durationMinutes || 0;
+    });
+    var hist = first === null ? 0 : diffDays(first, today) + 1;
+    return hist < 7 ? { minutes: typical, fromHistory: false } : { minutes: sum / 28, fromHistory: true };
+  }
+  /* the strings on now: for each of E A D G, the newest install holding it (by date, then by the order logged) */
+  function current(installs, instrumentId) {
+    var mine = (installs || []).filter(function (i) { return i.instrumentId === instrumentId; });
+    var byString = {};
+    STRINGS.forEach(function (st) {
+      var best = null;
+      mine.forEach(function (i, n) {
+        if ((i.strings || STRINGS).indexOf(st) < 0) return;
+        if (!best || i.installedAt > best.i.installedAt || (i.installedAt === best.i.installedAt && n > best.n)) best = { i: i, n: n };
+      });
+      if (best) byString[st] = best.i;
+    });
+    return byString;
+  }
+  /* one install: hours since its day (that day's practice counts), wear, due dates */
+  function one(inst, sessions, avg, S, today) {
+    var mins = 0;
+    var cut = inst.createdAt && dayOf(inst.createdAt) === inst.installedAt ? inst.createdAt : 0;   /* logged on the day they went on: that day's earlier practice was on the old strings */
+    (sessions || []).forEach(function (s) { var d = dayOf(s.startedAt); if (d >= inst.installedAt && d <= today && !(d === inst.installedAt && s.startedAt < cut)) mins += +s.durationMinutes || 0; });
+    var hoursUsed = mins / 60, age = Math.max(0, diffDays(inst.installedAt, today));
+    var dueByAge = addMonths(inst.installedAt, S.maxAgeMonths), ageSpan = diffDays(inst.installedAt, dueByAge);
+    var left = S.stringLifeHours - hoursUsed, dueByHours = null;
+    if (left <= 0) dueByHours = today;
+    else if (avg > 0) dueByHours = addDays(today, Math.ceil(left / (avg / 60)));
+    var dueDate = dueByHours && dueByHours < dueByAge ? dueByHours : dueByAge;
+    var wear = Math.max(hoursUsed / S.stringLifeHours, age / ageSpan);
+    return { install: inst, hoursUsed: hoursUsed, daysOn: age, dueByHours: dueByHours, dueByAge: dueByAge, dueDate: dueDate, wear: wear, status: status(wear) };
+  }
+  function status(w) { return w >= 0.9 ? 'due' : w >= 0.5 ? 'wearing' : 'fresh'; }
+  /* the instrument: each install still on it, and the one that is most worn decides the status;
+     the earliest due date of any of them is the due date. null when no strings are logged. */
+  function forecast(o) {
+    var S = settings(o.settings), today = o.today || key(new Date(o.now == null ? Date.now() : o.now));
+    var sess = (o.sessions || []).filter(function (s) { return s.instrumentId === o.instrumentId; });
+    var a = avgPerDay(sess, today, S.typicalMinutesPerDay);
+    var cur = current(o.installs, o.instrumentId), seen = [], parts = [];
+    STRINGS.forEach(function (st) { var i = cur[st]; if (i && seen.indexOf(i) < 0) { seen.push(i); parts.push(one(i, sess, a.minutes, S, today)); } });
+    parts.forEach(function (p) { p.strings = STRINGS.filter(function (st) { return cur[st] === p.install; }); });
+    if (!parts.length) return null;
+    var worst = parts.reduce(function (x, y) { return y.wear > x.wear ? y : x; });
+    var due = parts.reduce(function (x, y) { return y.dueDate < x.dueDate ? y : x; });
+    return { today: today, avgPerDay: a.minutes, avgFromHistory: a.fromHistory, parts: parts, worst: worst,
+      hoursUsed: worst.hoursUsed, wear: worst.wear, status: worst.status, dueDate: due.dueDate, missing: STRINGS.filter(function (st) { return !cur[st]; }) };
+  }
+  /* totals for the practice panel: today, the 7 days up to today, average a day over 28 days */
+  function totals(sessions, today) {
+    var t = 0, w = 0, m = 0, from7 = addDays(today, -6), from28 = addDays(today, -27);
+    (sessions || []).forEach(function (s) {
+      var d = dayOf(s.startedAt), v = +s.durationMinutes || 0;
+      if (d > today) return;
+      if (d === today) t += v;
+      if (d >= from7) w += v;
+      if (d >= from28) m += v;
+    });
+    return { today: t, week: w, avg28: m / 28 };
+  }
+  /* sessions from the automatic logger: gaps under 5 minutes join two runs; a run under a minute is dropped */
+  function merge(runs, gapMin, minMin) {
+    gapMin = gapMin == null ? 5 : gapMin; minMin = minMin == null ? 1 : minMin;
+    var out = [];
+    runs.slice().sort(function (a, b) { return a.start - b.start; }).forEach(function (r) {
+      var p = out[out.length - 1];
+      if (p && r.start - p.end < gapMin * 60000) { p.end = Math.max(p.end, r.end); p.active += r.active; }
+      else out.push({ start: r.start, end: r.end, active: r.active });
+    });
+    return out.filter(function (s) { return s.active >= minMin * 60000; });
+  }
+  /* retired: an install none of whose strings are on the instrument any more retires on the day its last
+     string was replaced */
+  function retiredAt(inst, installs) {
+    var cur = current(installs, inst.instrumentId), on = (inst.strings || STRINGS).some(function (st) { return cur[st] === inst; });
+    if (on) return null;
+    var mine = installs.filter(function (i) { return i.instrumentId === inst.instrumentId; }), n = mine.indexOf(inst), last = null;
+    (inst.strings || STRINGS).forEach(function (st) {   /* the first later install of each string replaced it */
+      var by = null;
+      mine.forEach(function (j, m) {
+        if (j === inst || (j.strings || STRINGS).indexOf(st) < 0) return;
+        if (j.installedAt > inst.installedAt || (j.installedAt === inst.installedAt && m > n)) { if (!by || j.installedAt < by.installedAt) by = j; }
+      });
+      if (by && (!last || by.installedAt > last)) last = by.installedAt;
+    });
+    return last;
+  }
+  var F = { STRINGS: STRINGS, DEFAULTS: DEF, settings: settings, dayKey: key, dayOf: dayOf, addDays: addDays, addMonths: addMonths, diffDays: diffDays,
+    avgPerDay: avgPerDay, current: current, forecast: forecast, status: status, totals: totals, merge: merge, retiredAt: retiredAt };
+  if (typeof module !== 'undefined' && module.exports) module.exports = F; else root.STRF = F;
+})(this);
+
+(function () {
+  /* String Tracker (Trix, 2026-12-05; like Strava's gear: the violin is the bike, a string set the shoes, practice
+     time the distance). Instruments, the strings on each, practice sessions and the forecast settings live in one
+     local-storage record, violin-strings, and never leave the device. The forecast itself is STRF
+     (strings-forecast.js, unit-tested). Text built here is in both languages (Z below) and marked translate="no";
+     the page's fixed text goes through i18n.js. */
+  var F = window.STRF, KEY = 'violin-strings-test', $ = function (id) { return document.getElementById(id); };
+  var SIZES = ['4/4', '3/4', '1/2', '1/4', '1/8', '1/10', '1/16'], ALL = F.STRINGS;
+  function zh() { return window.I18N && I18N.lang === 'zh'; }
+  var Z = {
+    'My violin': '我的小提琴', 'Fresh': '状态良好', 'Wearing': '渐渐磨损', 'Due': '该换了',
+    'No strings logged yet.': '还没有记录琴弦。', 'Log strings': '记录琴弦', 'Change strings': '更换琴弦', 'Edit': '编辑',
+    'String history': '琴弦记录', 'On now': '在用', 'Practice is logged to this one': '练习时间记在这把琴上',
+    'Add instrument': '添加乐器', 'Edit instrument': '编辑乐器', 'Name': '名称', 'Size': '尺寸', 'Notes': '备注',
+    'Delete instrument': '删除乐器', 'Delete it, with its strings and practice?': '连同琴弦和练习记录一起删除？',
+    'Which strings': '更换的琴弦', 'Brand': '品牌', 'Set name': '琴弦型号', 'Put on': '装上日期', 'Note': '备注',
+    'Edit strings': '编辑琴弦记录', 'Delete this entry': '删除这条记录', 'Tap again to delete': '再按一次即删除',
+    'Add practice': '添加练习', 'Edit practice': '编辑练习', 'Instrument': '乐器', 'Date': '日期', 'Minutes': '分钟',
+    'Tuner': '调音器', 'Metronome': '节拍器', 'Added by hand': '手动添加', 'No practice logged yet.': '还没有练习记录。',
+    'Pick at least one string.': '请至少选一根弦。', 'Enter minutes from 1 to 600.': '请输入 1 到 600 分钟。',
+    'Pick a date that isn’t in the future.': '日期不能晚于今天。', 'Type a brand or a set name.': '请填写品牌或型号。',
+    'Today': '今天', 'Unknown strings': '未注明的琴弦', 'Missing': '未记录'
+  };
+  function T(s) { return zh() && Z[s] ? Z[s] : s; }
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function date(k) { var p = k.split('-'); return zh() ? +p[0] + '年' + +p[1] + '月' + +p[2] + '日' : +p[2] + ' ' + MON[p[1] - 1] + ' ' + p[0]; }
+  function mins(m) {   /* 45 min, 1 h 5 min / 45 分钟, 1 小时 5 分钟 */
+    m = Math.round(m); var h = Math.floor(m / 60), r = m % 60, z = zh();
+    if (h < 1) return m + (z ? ' 分钟' : ' min');
+    return h + (z ? ' 小时' : ' h') + (r ? ' ' + r + (z ? ' 分钟' : ' min') : '');
+  }
+  function hrs(x) { var v = Math.round(x * 10) / 10; return (v % 1 ? v.toFixed(1) : String(v)) + (zh() ? ' 小时' : ' h'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function today() { return F.dayKey(new Date()); }
+
+  /* ---- storage ---- */
+  var D = null;
+  function load() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!o || typeof o !== 'object') o = {};
+    D = { v: 1, instruments: Array.isArray(o.instruments) ? o.instruments : [], installs: Array.isArray(o.installs) ? o.installs : [],
+      sessions: Array.isArray(o.sessions) ? o.sessions : [], settings: F.settings(o.settings) };
+    if (!D.instruments.length) D.instruments.push({ id: uid(), name: '', size: '4/4', notes: '', isDefault: true, createdAt: Date.now() });   /* one default on first use */
+    if (!D.instruments.some(function (i) { return i.isDefault; })) D.instruments[0].isDefault = true;
+    return D;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  function data() { return D || load(); }
+  function inst(id) { return data().instruments.filter(function (i) { return i.id === id; })[0]; }
+  function instName(i) { return i && i.name ? i.name : T('My violin'); }
+  function setName(x) { var s = [x.brand, x.name].filter(Boolean).join(' '); return s || T('Unknown strings'); }
+  function retire() {   /* retiredAt follows the installs (kept in the record as the spec's model has it) */
+    D.installs.forEach(function (x) { x.retiredAt = F.retiredAt(x, D.installs); });
+  }
+
+  /* ---- the page ---- */
+  var shown = 10;
+  function render() {
+    var d = data(), t = today(), html = '';
+    d.instruments.forEach(function (i) {
+      var f = F.forecast({ instrumentId: i.id, installs: d.installs, sessions: d.sessions, settings: d.settings, today: t });
+      html += '<article class="st-card" data-id="' + i.id + '"><div class="st-head"><h4 translate="no">' + esc(instName(i)) + '</h4><span class="st-size" translate="no">' + esc(i.size) + '</span>';
+      if (f) html += '<span class="st-badge st-' + f.status + '" translate="no">' + T(f.status === 'fresh' ? 'Fresh' : f.status === 'wearing' ? 'Wearing' : 'Due') + '</span>';
+      html += '</div>';
+      if (f) {
+        var pct = Math.round(f.wear * 100);
+        html += '<div class="st-bar st-' + f.status + '" role="img" aria-label="' + esc(zh() ? '磨损 ' + Math.min(pct, 999) + '%' : Math.min(pct, 999) + '% worn') + '" translate="no"><i style="width:' + Math.min(100, pct) + '%"></i></div>'
+          + '<p class="st-line" translate="no">' + (zh() ? '已用 ' + hrs(f.hoursUsed) + '，共 ' + hrs(d.settings.stringLifeHours) + ' · 已装 ' + f.worst.daysOn + ' 天' : hrs(f.hoursUsed) + ' of ' + hrs(d.settings.stringLifeHours) + ' · on for ' + f.worst.daysOn + (f.worst.daysOn === 1 ? ' day' : ' days')) + '</p>'
+          + '<p class="st-due" translate="no">' + (zh() ? '预计 ' + date(f.dueDate) + ' 左右该换' : 'Due around ' + date(f.dueDate)) + '</p><ul class="st-on" translate="no">';
+        f.parts.forEach(function (p) {
+          html += '<li><span class="st-chips">' + p.strings.map(function (s) { return '<b class="st-s' + s + '">' + s + '</b>'; }).join('') + '</span><span>' + esc(setName(p.install)) + ' · ' + (zh() ? date(p.install.installedAt) + ' 装上' : 'since ' + date(p.install.installedAt)) + '</span></li>';
+        });
+        if (f.missing.length) html += '<li><span class="st-chips">' + f.missing.map(function (s) { return '<b class="st-s' + s + '">' + s + '</b>'; }).join('') + '</span><span>' + T('Missing') + '</span></li>';
+        html += '</ul>';
+      } else html += '<p class="st-line" translate="no">' + T('No strings logged yet.') + '</p>';
+      html += '<div class="st-actions" translate="no"><button type="button" class="st-btn" data-act="strings">' + T(f ? 'Change strings' : 'Log strings') + '</button><button type="button" class="st-btn" data-act="inst">' + T('Edit') + '</button></div>';
+      var hist = d.installs.filter(function (x) { return x.instrumentId === i.id; }).sort(function (a, b) { return a.installedAt < b.installedAt ? 1 : a.installedAt > b.installedAt ? -1 : (b.createdAt || 0) - (a.createdAt || 0); });
+      if (hist.length) {
+        html += '<details class="st-hist" translate="no"><summary>' + T('String history') + ' (' + hist.length + ')</summary><ul>';
+        hist.forEach(function (x) {
+          html += '<li><button type="button" class="st-item" data-act="install" data-x="' + x.id + '"><span class="st-chips">' + x.strings.map(function (s) { return '<b class="st-s' + s + '">' + s + '</b>'; }).join('') + '</span>'
+            + '<span class="st-what">' + esc(setName(x)) + '</span><span class="st-when">' + date(x.installedAt) + ' – ' + (x.retiredAt ? date(x.retiredAt) : T('On now')) + '</span></button></li>';
+        });
+        html += '</ul></details>';
+      }
+      html += '</article>';
+    });
+    $('stInsts').innerHTML = html;
+    var tot = F.totals(d.sessions, t);
+    $('stToday').textContent = mins(tot.today); $('stWeek').textContent = mins(tot.week); $('stAvg').textContent = mins(tot.avg28);
+    var list = d.sessions.slice().sort(function (a, b) { return b.startedAt - a.startedAt; }), many = d.instruments.length > 1, sh = '';
+    list.slice(0, shown).forEach(function (s) {
+      var k = F.dayOf(s.startedAt);
+      sh += '<li><button type="button" class="st-item" data-act="session" data-x="' + s.id + '"><span class="st-what">' + (k === t ? T('Today') : date(k)) + (many ? ' · ' + esc(instName(inst(s.instrumentId))) : '') + '</span>'
+        + '<span class="st-when">' + T(s.source === 'tuner' ? 'Tuner' : s.source === 'metronome' ? 'Metronome' : 'Added by hand') + '</span><span class="st-min">' + mins(s.durationMinutes) + '</span></button></li>';
+    });
+    $('stSess').innerHTML = sh || '<li class="st-none">' + T('No practice logged yet.') + '</li>';
+    $('stMore').hidden = list.length <= shown;
+    ['stLife', 'stAge', 'stTyp'].forEach(function (id, n) { var el = $(id); if (document.activeElement !== el) el.value = [d.settings.stringLifeHours, d.settings.maxAgeMonths, d.settings.typicalMinutesPerDay][n]; });
+  }
+
+  /* ---- the window for adding and editing ---- */
+  var dlg = $('stDlg'), form = $('stDlgCard'), opener = null, onSave = null, onDel = null, armed = false;
+  function field(label, inner) { return '<label class="st-f"><span>' + T(label) + '</span>' + inner + '</label>'; }
+  function open(title, body, save, del, delLabel) {
+    opener = document.activeElement;
+    $('stDlgTitle').textContent = T(title);
+    $('stDlgBody').innerHTML = body + '<p class="st-err" id="stErr" role="alert"></p>';
+    $('stDlgCancel').textContent = zh() ? '取消' : 'Cancel';
+    $('stDlgSave').textContent = zh() ? '保存' : 'Save';
+    var db = $('stDlgDel'); db.hidden = !del; armed = false; db.textContent = T(delLabel || 'Delete this entry'); db.classList.remove('armed');
+    onSave = save; onDel = del;
+    dlg.hidden = false;
+    window.addEventListener('keydown', onKey, true);
+    try { form.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close() {
+    dlg.hidden = true; onSave = onDel = null;
+    window.removeEventListener('keydown', onKey, true);
+    try { if (opener && document.contains(opener)) opener.focus(); else $('stPage').querySelector('button').focus(); } catch (e) {}
+  }
+  function onKey(e) {
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); }
+    else if (e.key === 'Tab') {
+      var els = Array.prototype.filter.call(form.querySelectorAll('input, select, textarea, button'), function (x) { return !x.disabled && x.getClientRects().length; });
+      var i = els.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); els[els.length - 1].focus(); }
+      else if (!e.shiftKey && i === els.length - 1) { e.preventDefault(); els[0].focus(); }
+      e.stopPropagation();
+    }
+  }
+  function err(msg) { $('stErr').textContent = T(msg); }
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (onSave && onSave() !== false) { save(); close(); render(); } });
+  $('stDlgCancel').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  $('stDlgDel').addEventListener('click', function () {   /* a second tap deletes: no window on a window */
+    var b = $('stDlgDel');
+    if (!armed) { armed = true; b.classList.add('armed'); b.textContent = T('Tap again to delete'); return; }
+    if (onDel) onDel(); save(); close(); render();
+  });
+  function val(id) { var el = $(id); return el ? el.value.trim() : ''; }
+
+  function editInstrument(i) {
+    var d = data(), only = d.instruments.length < 2;
+    open(i ? 'Edit instrument' : 'Add instrument',
+      field('Name', '<input id="stfName" maxlength="40" autocomplete="off" value="' + esc(i ? i.name : '') + '" placeholder="' + esc(T('My violin')) + '">')
+      + field('Size', '<select id="stfSize">' + SIZES.map(function (s) { return '<option' + ((i ? i.size : '4/4') === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>')
+      + field('Notes', '<textarea id="stfNotes" maxlength="300" rows="2">' + esc(i ? i.notes : '') + '</textarea>')
+      + '<label class="st-check"><input type="checkbox" id="stfDef"' + (i && i.isDefault ? ' checked disabled' : '') + '><span>' + T('Practice is logged to this one') + '</span></label>',
+      function () {
+        var x = i || { id: uid(), createdAt: Date.now(), isDefault: false };
+        x.name = val('stfName'); x.size = $('stfSize').value; x.notes = val('stfNotes');
+        if ($('stfDef').checked) d.instruments.forEach(function (o) { o.isDefault = o === x; });
+        if (!i) d.instruments.push(x);
+      },
+      i && !only ? function () {
+        d.instruments = d.instruments.filter(function (o) { return o !== i; });
+        d.installs = d.installs.filter(function (o) { return o.instrumentId !== i.id; });
+        d.sessions = d.sessions.filter(function (o) { return o.instrumentId !== i.id; });
+        if (!d.instruments.some(function (o) { return o.isDefault; })) d.instruments[0].isDefault = true;
+      } : null, 'Delete instrument');
+    if (i && !only) $('stDlgDel').setAttribute('aria-describedby', 'stErr');
+  }
+  function editStrings(instrumentId, x) {
+    var d = data(), on = x ? x.strings : ALL, t = today();
+    open(x ? 'Edit strings' : 'Change strings',
+      '<fieldset class="st-pick"><legend>' + T('Which strings') + '</legend>' + ALL.map(function (s) { return '<label class="st-s' + s + '"><input type="checkbox" value="' + s + '"' + (on.indexOf(s) >= 0 ? ' checked' : '') + '><b>' + s + '</b></label>'; }).join('') + '</fieldset>'
+      + field('Brand', '<input id="stfBrand" maxlength="40" autocomplete="off" value="' + esc(x ? x.brand : '') + '">')
+      + field('Set name', '<input id="stfSet" maxlength="60" autocomplete="off" value="' + esc(x ? x.name : '') + '">')
+      + field('Put on', '<input type="date" id="stfDate" max="' + t + '" value="' + (x ? x.installedAt : t) + '">')
+      + field('Note', '<input id="stfNote" maxlength="200" autocomplete="off" value="' + esc(x ? x.note : '') + '">'),
+      function () {
+        var strs = ALL.filter(function (s) { var c = form.querySelector('.st-pick input[value="' + s + '"]'); return c && c.checked; }), k = $('stfDate').value;
+        if (!strs.length) { err('Pick at least one string.'); return false; }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || k > today()) { err('Pick a date that isn’t in the future.'); return false; }
+        if (!val('stfBrand') && !val('stfSet')) { err('Type a brand or a set name.'); return false; }
+        var y = x || { id: uid(), instrumentId: instrumentId, productId: null, retiredAt: null, createdAt: Date.now() };
+        y.strings = strs; y.brand = val('stfBrand'); y.name = val('stfSet'); y.installedAt = k; y.note = val('stfNote');
+        if (!x) d.installs.push(y);
+        retire();
+      },
+      x ? function () { d.installs = d.installs.filter(function (o) { return o !== x; }); retire(); } : null);
+  }
+  function editSession(s) {
+    var d = data(), t = today(), def = d.instruments.filter(function (i) { return i.isDefault; })[0];
+    var k = s ? F.dayOf(s.startedAt) : t;
+    open(s ? 'Edit practice' : 'Add practice',
+      (d.instruments.length > 1 ? field('Instrument', '<select id="stfInst">' + d.instruments.map(function (i) { return '<option value="' + i.id + '"' + ((s ? s.instrumentId : def.id) === i.id ? ' selected' : '') + '>' + esc(instName(i)) + '</option>'; }).join('') + '</select>') : '')
+      + field('Date', '<input type="date" id="stfDay" max="' + t + '" value="' + k + '">')
+      + field('Minutes', '<input type="number" id="stfMin" inputmode="numeric" min="1" max="600" step="1" value="' + (s ? Math.round(s.durationMinutes) : 20) + '">'),
+      function () {
+        var day = $('stfDay').value, m = +$('stfMin').value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day > today()) { err('Pick a date that isn’t in the future.'); return false; }
+        if (!(m >= 1 && m <= 600)) { err('Enter minutes from 1 to 600.'); return false; }
+        var p = day.split('-'), now = new Date(), when = day === F.dayOf(now) ? now.getTime() - m * 60000 : new Date(+p[0], p[1] - 1, +p[2], 12).getTime();
+        if (day === F.dayOf(now) && F.dayOf(when) !== day) when = new Date(+p[0], p[1] - 1, +p[2], 0, 1).getTime();
+        var y = s || { id: uid(), source: 'manual' };
+        y.instrumentId = $('stfInst') ? $('stfInst').value : def.id; y.durationMinutes = m;
+        if (!s || F.dayOf(s.startedAt) !== day) y.startedAt = when;   /* the same day keeps its time */
+        if (!s) d.sessions.push(y);
+      },
+      s ? function () { d.sessions = d.sessions.filter(function (o) { return o !== s; }); } : null);
+  }
+
+  $('stPage').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-act]'); if (!b) return;
+    var card = b.closest('.st-card'), id = card && card.dataset.id, d = data(), x = b.dataset.x;
+    if (b.dataset.act === 'strings') editStrings(id, null);
+    else if (b.dataset.act === 'inst') editInstrument(inst(id));
+    else if (b.dataset.act === 'install') editStrings(id, d.installs.filter(function (o) { return o.id === x; })[0]);
+    else if (b.dataset.act === 'session') editSession(d.sessions.filter(function (o) { return o.id === x; })[0]);
+  });
+  $('stAddInst').addEventListener('click', function () { editInstrument(null); });
+  $('stAddSess').addEventListener('click', function () { editSession(null); });
+  $('stMore').addEventListener('click', function () { shown += 20; render(); });
+  [['stLife', 'stringLifeHours'], ['stAge', 'maxAgeMonths'], ['stTyp', 'typicalMinutesPerDay']].forEach(function (p) {
+    $(p[0]).addEventListener('change', function () {
+      var d = data(), s = {}; s[p[1]] = $(p[0]).value;
+      d.settings = F.settings(Object.assign({}, d.settings, s)); save(); render();   /* out of range: back to the nearest allowed value */
+    });
+  });
+  document.addEventListener('i18n', function () { if (D) render(); });
+
+  var visible = false;
+  APP.views.strings = {
+    show: function () { load(); visible = true; render(); },
+    hide: function () { visible = false; if (!dlg.hidden) close(); }
+  };
+  /* for the automatic logger (milestone 2) and tests */
+  APP.strings = {
+    data: function () { return data(); },
+    addSession: function (s) { var d = load(); s.id = s.id || uid(); s.instrumentId = s.instrumentId || d.instruments.filter(function (i) { return i.isDefault; })[0].id; d.sessions.push(s); save(); if (visible) render(); return s; },
+    reload: function () { load(); if (visible) render(); }
   };
 })();
 </script>
@@ -7572,7 +8054,8 @@ function noteGate() {
   var partsEl = $('mpParts'), partsSr = $('mpPartsSr'), partsT = 0;
   function flashParts() {
     clearTimeout(partsT); partsEl.classList.remove('show'); partsEl.hidden = true; partsSr.textContent = '';
-    if (!song) return;   /* a solo tune too: "Violin: …" alone (Trix: Caprice 24 showed nothing) */
+    if (!song || ['midi', 'fingering', 'playalong'].indexOf(document.body.getAttribute('data-view')) < 0) return;   /* only on the music tools (2026-12-05: it floated over the Strings page at start-up) */
+    /* a solo tune too: "Violin: …" alone (Trix: Caprice 24 showed nothing) */
     /* over the MIDI player's score when it is on screen; otherwise (Fingerings, Play-along pages) floating over the page (Trix) */
     var host = $('mpScore'), onScore = !!host.getClientRects().length;
     if (onScore && partsEl.parentNode !== host) host.appendChild(partsEl);
@@ -9946,7 +10429,7 @@ function noteGate() {
 (function () {
   /* Each tool registers APP.views[name] = { show, hide } and has a #view-name section,
      a #ttl-name heading block and a .tab button with data-view="name". */
-  var names = ['tuner', 'board', 'metronome', 'symbols', 'midi', 'fingering', 'playalong'];
+  var names = ['tuner', 'board', 'metronome', 'symbols', 'midi', 'fingering', 'playalong', 'strings'];
   var shell = document.getElementById('shell');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-view]'));
   var cur = null;
@@ -10582,9 +11065,9 @@ function noteGate() {
   sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
 
   var h = (location.hash || '').replace('#', '').split(/[,&;]/).map(function (t) { return t.trim().toLowerCase(); })
-    .filter(function (t) { return ['fingerboard', 'board', 'tuner', 'metronome', 'symbols', 'midi', 'fingering', 'fingerings'].indexOf(t) >= 0; })[0] || '';
+    .filter(function (t) { return ['fingerboard', 'board', 'tuner', 'metronome', 'symbols', 'midi', 'fingering', 'fingerings', 'strings'].indexOf(t) >= 0; })[0] || '';
   if (!h && /(?:^|[#,&;])t=[a-z0-9]{2}(?=$|[,&;])/i.test(location.hash)) h = 'fingering';   /* a piece's QR (#t=cs): its Fingerings page, no start screen (Trix) */
-  var map = { fingerboard: 'board', board: 'board', tuner: 'tuner', metronome: 'metronome', symbols: 'symbols', midi: 'midi', fingering: 'fingering', fingerings: 'fingering' };
+  var map = { fingerboard: 'board', board: 'board', tuner: 'tuner', metronome: 'metronome', symbols: 'symbols', midi: 'midi', fingering: 'fingering', fingerings: 'fingering', strings: 'strings' };
   show(map[h] || 'board');
 
   /* start overlay: asked once per load unless the link already names a tool (#tuner, #metronome, #fingerboard) */
@@ -11316,13 +11799,21 @@ function noteGate() {
     'Microphone paused while a reference tone plays.': '播放参考音时麦克风已暂停。',
     'In tune.': '音准正确。',
     'Flat. Raise the pitch.': '偏低。请升高音高。',
-    'Sharp. Lower the pitch.': '偏高。请降低音高。'
+    'Sharp. Lower the pitch.': '偏高。请降低音高。',
+    /* String Tracker (2026-12-05); text built in strings.js has its own two-language table there */
+    'Practice time and string wear': '练习时间与琴弦磨损', 'Log practice and see when strings are due': '记录练习，看琴弦何时该换', 'String tracker': '琴弦记录',
+    'A guide only: your ear and your teacher come first.': '仅供参考：请以你的耳朵和老师的意见为准。', 'Add instrument': '添加乐器', 'Practice': '练习',
+    'Average a day (last 28 days)': '日均（最近 28 天）', 'Add practice': '添加练习', 'Show more': '显示更多', 'Forecast': '预测',
+    'String life (hours of practice)': '琴弦寿命（练习小时数）', 'Change at least every (months)': '最长更换周期（月）', 'Typical practice a day (minutes)': '平时每天练习（分钟）',
+    'Until there’s a week of practice logged, the forecast uses your typical practice a day.': '练习记录满一周之前，预测按你平时每天的练习时间计算。',
+    'Everything here stays on this device.': '这里的所有数据只保存在本设备上。', 'Save': '保存'
   };
   /* the same English word means different things in different places */
   var CTX = [
     ['#posbar', P],
     ['#labels', { '1st': '一', '2nd': '二', '3rd': '三', '4th': '四', 'finger': '指', '1st finger': '一指', '2nd finger': '二指', '3rd finger': '三指', '4th finger': '四指',
-                  'open': '空弦', 'above': '高于', 'below': '低于', 'harm.': '泛音', 'octave': '八度' }]
+                  'open': '空弦', 'above': '高于', 'below': '低于', 'harm.': '泛音', 'octave': '八度' }],
+    ['#ttl-strings, .launch-btn[data-view="strings"], .tab[data-view="strings"]', { 'Strings': '琴弦' }]   /* the String Tracker; elsewhere Strings = 弦号 */
   ];
   var Q = { major: '大调', minor: '小调' };
   var T = { Equal: '平均律', Just: '纯律', 'Pyth.': '五度' };   /* Settings > Intonation, in the fingerboard subtitle; 五度 is short so it keeps one line (Settings says 五度相生律) */
