@@ -1035,6 +1035,17 @@ h1 {
 /* iOS draws a date field at its own minimum width and centres the text: keep it inside the window */
 .st-f input[type="date"] { display: block; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; text-align: left; line-height: 42px; }
 .st-f input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+/* the string picker: brands, then sets, as rows of pictures (drawn by strings.js pic(), our own artwork) */
+.st-pic { width: 30px; height: 36px; flex: none; }
+#stPage .st-on li { align-items: center; }
+.st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+.st-tiles[hidden], .st-form [hidden] { display: none; }
+.st-tile { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--fg); font: 500 12.5px/1.25 var(--font-note); text-align: center; cursor: pointer; min-height: 44px; }
+.st-tile .st-pic { width: 40px; height: 48px; }
+.st-tile span { overflow-wrap: anywhere; }
+.st-tile[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.st-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.st-form #stfBrand, .st-form #stfSet { margin-top: 8px; }
 
 /* ---- midi player ---- */
 /* MIDI player: the score and tune picker above, the fingerboard (#view-board in player mode) below, the
@@ -2159,8 +2170,8 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       <button type="button" class="tab" data-view="metronome" aria-label="Metronome" title="Metronome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3h5.6l3.4 18H5.8z"/><path d="M12 17.5L15.6 6.5"/><circle cx="14.2" cy="10.6" r="1.2" fill="currentColor"/><path d="M8 21h8" opacity=".0"/></svg></button>
       <button type="button" class="tab" data-view="midi" aria-label="MIDI Player" title="MIDI Player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2" fill="currentColor"/><ellipse cx="16.6" cy="15.6" rx="2.6" ry="2" fill="currentColor"/><path d="M9 9.5l10-2"/></svg></button>
       <button type="button" class="tab" data-view="fingering" aria-label="Fingerings" title="Fingerings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M8.5 14h7M8.5 17h7"/><text x="8.3" y="11.6" font-size="5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">1 3</text></svg></button>
-      <button type="button" class="tab" data-view="symbols" aria-label="Symbols" title="Symbols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1.2 6-1 8.5.8 2.5-1.8 5.5-2 8.5-.8v13.2c-3-1.2-6-1-8.5.8-2.5-1.8-5.5-2-8.5-.8z"/><path d="M12 6.3v13.2"/><path d="M16.2 9v5.2"/><ellipse cx="15.2" cy="14.4" rx="1.3" ry="1" fill="currentColor"/></svg></button>
       <button type="button" class="tab" data-view="strings" aria-label="Strings" title="Strings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3v18M11 3v18M13.5 3v18M16 3v18"/><path d="M6 16.5h12.5"/><path d="M4 21h16"/></svg></button>
+      <button type="button" class="tab" data-view="symbols" aria-label="Symbols" title="Symbols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1.2 6-1 8.5.8 2.5-1.8 5.5-2 8.5-.8v13.2c-3-1.2-6-1-8.5.8-2.5-1.8-5.5-2-8.5-.8z"/><path d="M12 6.3v13.2"/><path d="M16.2 9v5.2"/><ellipse cx="15.2" cy="14.4" rx="1.3" ry="1" fill="currentColor"/></svg></button>
       <button type="button" class="tab" data-view="playalong" aria-label="Play-along" title="Play-along"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4"/><path d="M8.5 21.5h7"/></svg></button>
       <button type="button" class="tab" id="switchTool" aria-label="Switch tool" title="Switch tool" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></button>
       <button type="button" class="tab tab-set" id="openSettings" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -2593,18 +2604,8 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
           <div><dt>Last 7 days</dt><dd id="stWeek">0 min</dd></div>
           <div class="st-avg"><dt>Average a day (last 28 days)</dt><dd id="stAvg">0 min</dd></div>
         </dl>
-        <button type="button" class="st-btn st-wide" id="stAddSess">Add practice</button>
         <ul class="st-list" id="stSess" translate="no"></ul>
         <button type="button" class="st-btn st-more" id="stMore" hidden>Show more</button>
-        <h3>Forecast</h3>
-        <div class="st-set">
-          <label for="stAge">Longest between changes (months)</label><input type="number" id="stAge" inputmode="numeric" min="1" max="12" step="1">
-          <label for="stMin">Shortest between changes (months)</label><input type="number" id="stMin" inputmode="numeric" min="1" max="12" step="1">
-          <label for="stLife">Strings last about (hours of practice)</label><input type="number" id="stLife" inputmode="numeric" min="50" max="600" step="10">
-          <label for="stTyp">Typical practice a day (minutes)</label><input type="number" id="stTyp" inputmode="numeric" min="1" max="600" step="5">
-        </div>
-        <p class="st-note">Strings are due after the longest time, or sooner if you practise a lot, but not before the shortest time.</p>
-        <p class="st-note">Until there’s a week of practice logged, the forecast uses your typical practice a day.</p>
         <p class="st-note">Everything here stays on this device.</p>
       </div>
       <div class="sheet" id="stDlg" role="dialog" aria-modal="true" aria-labelledby="stDlgTitle" hidden>
@@ -2794,7 +2795,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.58" data-build="20261205-192405" data-cache="violin-toolkit-test-"><span>Version 1.58-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.58" data-build="20261205-192938" data-cache="violin-toolkit-test-"><span>Version 1.58-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -2967,8 +2968,8 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       <button type="button" class="launch-btn" data-view="midi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2" fill="currentColor"/><ellipse cx="16.6" cy="15.6" rx="2.6" ry="2" fill="currentColor"/><path d="M9 9.5l10-2"/></svg><b>MIDI Player</b><span>Play a tune and watch it on the fingerboard</span></button>
       <button type="button" class="launch-btn" data-view="fingering"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M8.5 14h7M8.5 17h7"/><text x="8.3" y="11.6" font-size="5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">1 3</text></svg><b>Fingerings</b><span>Marks the violin part with fingerings, exports a PDF</span></button>
       <button type="button" class="launch-btn" data-view="playalong"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v4"/><path d="M8.5 21.5h7"/></svg><b>Play-along</b><span>Play a piece to the microphone, see each bar</span></button>
-      <button type="button" class="launch-btn" data-view="symbols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1.2 6-1 8.5.8 2.5-1.8 5.5-2 8.5-.8v13.2c-3-1.2-6-1-8.5.8-2.5-1.8-5.5-2-8.5-.8z"/><path d="M12 6.3v13.2"/><path d="M16.2 9v5.2"/><ellipse cx="15.2" cy="14.4" rx="1.3" ry="1" fill="currentColor"/></svg><b>Symbols</b><span>Look up music signs and what they mean</span></button>
       <button type="button" class="launch-btn" data-view="strings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3v18M11 3v18M13.5 3v18M16 3v18"/><path d="M6 16.5h12.5"/><path d="M4 21h16"/></svg><b>Strings</b><span>Log practice and see when strings are due</span></button>
+      <button type="button" class="launch-btn" data-view="symbols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1.2 6-1 8.5.8 2.5-1.8 5.5-2 8.5-.8v13.2c-3-1.2-6-1-8.5.8-2.5-1.8-5.5-2-8.5-.8z"/><path d="M12 6.3v13.2"/><path d="M16.2 9v5.2"/><ellipse cx="15.2" cy="14.4" rx="1.3" ry="1" fill="currentColor"/></svg><b>Symbols</b><span>Look up music signs and what they mean</span></button>
     </div>
     <button type="button" class="launch-days" id="launchDays" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V7"/><path d="M17 16v-6"/></svg><span class="use-days">Practised on 0 days</span></button>
   </div>
@@ -5263,6 +5264,7 @@ function noteGate() {
 })();
 </script>
 <script>
+window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","short":"TI","colour":"#34588f"},{"brand":"Pirastro","short":"Pi","colour":"#8b3a5a"},{"brand":"D'Addario","short":"DA","colour":"#a8581b"},{"brand":"Larsen","short":"La","colour":"#3f7a4c"},{"brand":"Warchal","short":"Wa","colour":"#5f55a0"},{"brand":"Corelli","short":"Co","colour":"#8c6d1f"}],"sets":[{"id":"ti-dominant","brand":"Thomastik-Infeld","line":"Dominant","short":"Do","coreType":"synthetic","reviewed":false},{"id":"ti-dominant-pro","brand":"Thomastik-Infeld","line":"Dominant Pro","short":"DP","coreType":"synthetic","reviewed":false},{"id":"ti-vision","brand":"Thomastik-Infeld","line":"Vision","short":"Vi","coreType":"synthetic","reviewed":false},{"id":"ti-peter-infeld","brand":"Thomastik-Infeld","line":"Peter Infeld","short":"PI","coreType":"synthetic","reviewed":false},{"id":"ti-spirocore","brand":"Thomastik-Infeld","line":"Spirocore","short":"Sp","coreType":"steel","reviewed":false},{"id":"pi-evah-pirazzi","brand":"Pirastro","line":"Evah Pirazzi","short":"EP","coreType":"synthetic","reviewed":false},{"id":"pi-evah-pirazzi-gold","brand":"Pirastro","line":"Evah Pirazzi Gold","short":"EG","coreType":"synthetic","reviewed":false},{"id":"pi-obligato","brand":"Pirastro","line":"Obligato","short":"Ob","coreType":"synthetic","reviewed":false},{"id":"pi-tonica","brand":"Pirastro","line":"Tonica","short":"To","coreType":"synthetic","reviewed":false},{"id":"pi-passione","brand":"Pirastro","line":"Passione","short":"Pa","coreType":"gut","reviewed":false},{"id":"pi-chromcor","brand":"Pirastro","line":"Chromcor","short":"Ch","coreType":"steel","reviewed":false},{"id":"da-prelude","brand":"D'Addario","line":"Prelude","short":"Pr","coreType":"steel","reviewed":false},{"id":"da-helicore","brand":"D'Addario","line":"Helicore","short":"He","coreType":"steel","reviewed":false},{"id":"da-zyex","brand":"D'Addario","line":"Zyex","short":"Zy","coreType":"synthetic","reviewed":false},{"id":"da-kaplan-vivo","brand":"D'Addario","line":"Kaplan Vivo","short":"KV","coreType":"synthetic","reviewed":false},{"id":"la-original","brand":"Larsen","line":"Larsen Original","short":"Or","coreType":"synthetic","reviewed":false},{"id":"la-il-cannone","brand":"Larsen","line":"Il Cannone","short":"IC","coreType":"synthetic","reviewed":false},{"id":"wa-brilliant","brand":"Warchal","line":"Brilliant","short":"Br","coreType":"synthetic","reviewed":false},{"id":"wa-karneol","brand":"Warchal","line":"Karneol","short":"Ka","coreType":"synthetic","reviewed":false},{"id":"co-alliance","brand":"Corelli","line":"Alliance Vivace","short":"AV","coreType":"synthetic","reviewed":false}]};
 (function (root) {
   /* String Tracker forecast (Trix, 2026-12-05): pure functions, no DOM and no storage, so node:test can run
      them (tools/test/strings-forecast.test.js). Dates are local calendar days written 'YYYY-MM-DD'; day
@@ -5418,7 +5420,8 @@ function noteGate() {
     'Tuner': '调音器', 'Metronome': '节拍器', 'Added by hand': '手动添加', 'No practice logged yet.': '还没有练习记录。',
     'Pick at least one string.': '请至少选一根弦。', 'Enter minutes from 1 to 600.': '请输入 1 到 600 分钟。',
     'Pick a date that isn’t in the future.': '日期不能晚于今天。',
-    'Today': '今天', 'Missing': '未记录', 'change date not known': '换弦日期不详'
+    'Today': '今天', 'Missing': '未记录', 'change date not known': '换弦日期不详',
+    'Other': '其他', 'Brand': '品牌', 'Set (optional)': '型号（可不填）', 'Set name': '型号名称'
   };
   function T(s) { return zh() && Z[s] ? Z[s] : s; }
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -5443,7 +5446,7 @@ function noteGate() {
     try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     if (!o || typeof o !== 'object') o = {};
     D = { v: 1, instruments: Array.isArray(o.instruments) ? o.instruments : [], installs: Array.isArray(o.installs) ? o.installs : [],
-      sessions: Array.isArray(o.sessions) ? o.sessions : [], settings: F.settings(o.settings), firstOpened: /^\d{4}-\d{2}-\d{2}$/.test(o.firstOpened) ? o.firstOpened : '' };
+      sessions: Array.isArray(o.sessions) ? o.sessions : [], settings: F.settings(null), firstOpened: /^\d{4}-\d{2}-\d{2}$/.test(o.firstOpened) ? o.firstOpened : '' };
     if (!D.firstOpened) {   /* the first time the app was opened (Trix): today, or the first day of practice time already counted */
       var u = null, first = today();
       try { u = JSON.parse(localStorage.getItem('violin-usage-test')); } catch (e) {}
@@ -5461,6 +5464,21 @@ function noteGate() {
   function inst(id) { return data().instruments.filter(function (i) { return i.id === id; })[0]; }
   function instName(i) { return i && i.name ? i.name : T('My violin'); }
   function setName(x) { return [x.brand, x.name].filter(Boolean).join(' '); }
+  /* the catalogue (src/strings-catalogue.json, built in as STRCAT) and its pictures: drawn here, an envelope with a coiled
+     string and the set's short name, in a colour we chose per brand (no makers' photos or artwork) */
+  var CAT = window.STRCAT || { brands: [], sets: [] };
+  function prod(id) { return CAT.sets.filter(function (p) { return p.id === id; })[0]; }
+  function brandOf(name) { return CAT.brands.filter(function (b) { return b.brand === name; })[0]; }
+  function pic(colour, label) {
+    return '<svg class="st-pic" viewBox="0 0 40 48" aria-hidden="true"><rect x="1" y="1" width="38" height="46" rx="5" fill="' + colour + '"/>'
+      + '<path d="M1 14 20 24 39 14" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>'
+      + '<circle cx="20" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="20" cy="22" r="5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>'
+      + '<text x="20" y="42.5" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="system-ui, sans-serif">' + esc(label) + '</text></svg>';
+  }
+  function picFor(x) {   /* a logged set: its catalogue picture, its brand's colour, or grey */
+    var p = x.productId && prod(x.productId), b = p ? brandOf(p.brand) : brandOf(x.brand);
+    return pic(b ? b.colour : '#6b7470', p ? p.short : b ? b.short : '?');
+  }
   function violin() { var d = data(); return d.instruments.filter(function (i) { return i.isDefault; })[0]; }   /* one violin is tracked (Trix) */
   function retire() {   /* retiredAt follows the installs (kept in the record as the spec's model has it) */
     D.installs.forEach(function (x) { x.retiredAt = F.retiredAt(x, D.installs); });
@@ -5483,7 +5501,7 @@ function noteGate() {
             : (zh() ? '已装 ' + f.worst.daysOn + ' 天' : 'on for ' + f.worst.daysOn + (f.worst.daysOn === 1 ? ' day' : ' days'))) + '</p>'
           + '<p class="st-due" translate="no">' + (zh() ? '预计 ' + due(f.dueDate) + ' 左右该换' : 'Due around ' + due(f.dueDate)) + '</p><ul class="st-on" translate="no">';
         f.parts.forEach(function (p) {
-          html += '<li><span class="st-chips">' + p.strings.map(function (s) { return '<b class="st-s' + s + '">' + s + '</b>'; }).join('') + '</span><span>' + [esc(setName(p.install)), p.install.when === 'unknown' ? T('change date not known') : (zh() ? month(p.install.installedAt) + ' 装上' : 'since ' + month(p.install.installedAt))].filter(Boolean).join(' · ') + '</span></li>';
+          html += '<li>' + picFor(p.install) + '<span class="st-chips">' + p.strings.map(function (s) { return '<b class="st-s' + s + '">' + s + '</b>'; }).join('') + '</span><span>' + [esc(setName(p.install)), p.install.when === 'unknown' ? T('change date not known') : (zh() ? month(p.install.installedAt) + ' 装上' : 'since ' + month(p.install.installedAt))].filter(Boolean).join(' · ') + '</span></li>';
         });
         if (f.missing.length) html += '<li><span class="st-chips">' + f.missing.map(function (s) { return '<b class="st-s' + s + '">' + s + '</b>'; }).join('') + '</span><span>' + T('Missing') + '</span></li>';
         html += '</ul>';
@@ -5511,7 +5529,6 @@ function noteGate() {
     });
     $('stSess').innerHTML = sh || '<li class="st-none">' + T('No practice logged yet.') + '</li>';
     $('stMore').hidden = list.length <= shown;
-    ['stAge', 'stMin', 'stLife', 'stTyp'].forEach(function (id, n) { var el = $(id); if (document.activeElement !== el) el.value = [d.settings.maxAgeMonths, d.settings.minAgeMonths, d.settings.stringLifeHours, d.settings.typicalMinutesPerDay][n]; });
   }
 
   /* ---- the window for adding and editing ---- */
@@ -5569,8 +5586,11 @@ function noteGate() {
     open(x ? 'Edit strings' : 'Change strings',
       '<fieldset class="st-pick"><legend>' + T('Which strings') + '</legend>' + ALL.map(function (s) { return '<label class="st-s' + s + '"><input type="checkbox" value="' + s + '"' + (on.indexOf(s) >= 0 ? ' checked' : '') + '><b>' + s + '</b></label>'; }).join('') + '</fieldset>'
       + field('Last string change', '<select id="stfWhen"><option value="unknown">' + T('Don’t remember') + '</option>' + opts.map(function (k) { return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + month(k + '-01') + '</option>'; }).join('') + '</select>')
-      + field('Brand (optional)', '<input id="stfBrand" maxlength="40" autocomplete="off" value="' + esc(x ? x.brand : '') + '">')
-      + field('Set name (optional)', '<input id="stfSet" maxlength="60" autocomplete="off" value="' + esc(x ? x.name : '') + '">')
+      + '<div class="st-f"><span id="stfBrandL">' + T('Brand (optional)') + '</span><div class="st-tiles" id="stfBrands" role="radiogroup" aria-labelledby="stfBrandL">'
+      + CAT.brands.map(function (b) { return tile('brand', b.brand, pic(b.colour, b.short), b.brand); }).join('') + tile('brand', 'other', pic('#6b7470', '?'), T('Other')) + '</div>'
+      + '<input id="stfBrand" maxlength="40" autocomplete="off" placeholder="' + esc(T('Brand')) + '" aria-label="' + esc(T('Brand')) + '" hidden></div>'
+      + '<div class="st-f" id="stfSetF" hidden><span id="stfSetL">' + T('Set (optional)') + '</span><div class="st-tiles" id="stfSets" role="radiogroup" aria-labelledby="stfSetL"></div>'
+      + '<input id="stfSet" maxlength="60" autocomplete="off" placeholder="' + esc(T('Set name')) + '" aria-label="' + esc(T('Set name')) + '" hidden></div>'
       + field('Note (optional)', '<input id="stfNote" maxlength="200" autocomplete="off" value="' + esc(x ? x.note : '') + '">'),
       function () {
         var strs = ALL.filter(function (s) { var c = form.querySelector('.st-pick input[value="' + s + '"]'); return c && c.checked; }), w = $('stfWhen').value;
@@ -5579,12 +5599,41 @@ function noteGate() {
         /* a month counts from its 1st; "Don't remember" from the first time the app was opened (Trix) */
         if (w === 'unknown') { y.installedAt = d.firstOpened; y.when = 'unknown'; }
         else { y.installedAt = w + '-01'; y.when = 'month'; }
-        y.strings = strs; y.brand = val('stfBrand'); y.name = val('stfSet'); y.note = val('stfNote');
+        var pp = selSet && selSet !== 'other' ? prod(selSet) : null;
+        if (pp) { y.productId = pp.id; y.brand = pp.brand; y.name = pp.line; }
+        else { y.productId = null; y.brand = selBrand === 'other' ? val('stfBrand') : selBrand; y.name = selBrand ? val('stfSet') : ''; }
+        y.strings = strs; y.note = val('stfNote');
         if (!x) d.installs.push(y);
         retire();
       },
       x ? function () { d.installs = d.installs.filter(function (o) { return o !== x; }); retire(); } : null);
+    /* brand, then set, each a row of pictures; Other asks for the name */
+    var p0 = x && x.productId && prod(x.productId);
+    selBrand = p0 ? p0.brand : x && x.brand ? (brandOf(x.brand) ? x.brand : 'other') : '';
+    selSet = p0 ? p0.id : x && x.brand && x.name ? 'other' : '';
+    $('stfBrand').value = x && selBrand === 'other' ? x.brand : '';
+    $('stfSet').value = x && selSet === 'other' ? x.name : '';
+    sync();
   }
+  var selBrand = '', selSet = '';
+  function tile(kind, v, art, label) { return '<button type="button" class="st-tile" role="radio" aria-checked="false" data-' + kind + '="' + esc(v) + '">' + art + '<span>' + esc(label) + '</span></button>'; }
+  function sync() {
+    Array.prototype.forEach.call($('stfBrands').children, function (b) { b.setAttribute('aria-checked', b.dataset.brand === selBrand ? 'true' : 'false'); });
+    $('stfBrand').hidden = selBrand !== 'other';
+    $('stfSetF').hidden = !selBrand;
+    var list = selBrand && selBrand !== 'other' ? CAT.sets.filter(function (p) { return p.brand === selBrand; }) : [], b = brandOf(selBrand);
+    $('stfSets').hidden = !list.length;
+    $('stfSets').innerHTML = list.map(function (p) { return tile('set', p.id, pic(b.colour, p.short), p.line); }).join('') + (list.length ? tile('set', 'other', pic('#6b7470', '?'), T('Other')) : '');
+    Array.prototype.forEach.call($('stfSets').children, function (t) { t.setAttribute('aria-checked', t.dataset.set === selSet ? 'true' : 'false'); });
+    $('stfSet').hidden = !(selBrand === 'other' || selSet === 'other');
+  }
+  form.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.st-tile'); if (!t) return;
+    if (t.dataset.brand !== undefined) { var nb = t.dataset.brand === selBrand ? '' : t.dataset.brand; if (nb !== selBrand) selSet = ''; selBrand = nb; }   /* a second tap clears it */
+    else selSet = t.dataset.set === selSet ? '' : t.dataset.set;
+    sync();
+    if (!$('stfBrand').hidden && t.dataset.brand === 'other') $('stfBrand').focus(); else if (!$('stfSet').hidden && t.dataset.set === 'other') $('stfSet').focus();
+  });
   function editSession(s) {
     var d = data(), t = today(), def = violin();
     var k = s ? F.dayOf(s.startedAt) : t;
@@ -5613,14 +5662,8 @@ function noteGate() {
     else if (b.dataset.act === 'install') editStrings(id, d.installs.filter(function (o) { return o.id === x; })[0]);
     else if (b.dataset.act === 'session') editSession(d.sessions.filter(function (o) { return o.id === x; })[0]);
   });
-  $('stAddSess').addEventListener('click', function () { editSession(null); });
   $('stMore').addEventListener('click', function () { shown += 20; render(); });
-  [['stLife', 'stringLifeHours'], ['stAge', 'maxAgeMonths'], ['stMin', 'minAgeMonths'], ['stTyp', 'typicalMinutesPerDay']].forEach(function (p) {
-    $(p[0]).addEventListener('change', function () {
-      var d = data(), s = {}; s[p[1]] = $(p[0]).value;
-      d.settings = F.settings(Object.assign({}, d.settings, s)); save(); render();   /* out of range: back to the nearest allowed value */
-    });
-  });
+
   document.addEventListener('i18n', function () { if (D) render(); });
   load();   /* at start-up, whatever tool opens: records the first time the app was opened (Trix) */
 
@@ -11812,10 +11855,7 @@ function noteGate() {
     /* String Tracker (2026-12-05); text built in strings.js has its own two-language table there */
     'Practice time and string wear': '练习时间与琴弦磨损', 'Log practice and see when strings are due': '记录练习，看琴弦何时该换', 'String tracker': '琴弦记录',
     'A guide only: your ear and your teacher come first.': '仅供参考：请以你的耳朵和老师的意见为准。', 'Practice': '练习',
-    'Average a day (last 28 days)': '日均（最近 28 天）', 'Add practice': '添加练习', 'Show more': '显示更多', 'Forecast': '预测',
-    'Longest between changes (months)': '最长更换间隔（月）', 'Shortest between changes (months)': '最短更换间隔（月）', 'Strings last about (hours of practice)': '琴弦约可用（练习小时数）', 'Typical practice a day (minutes)': '平时每天练习（分钟）',
-    'Strings are due after the longest time, or sooner if you practise a lot, but not before the shortest time.': '到最长间隔时该换琴弦；练得多会提前，但不早于最短间隔。',
-    'Until there’s a week of practice logged, the forecast uses your typical practice a day.': '练习记录满一周之前，预测按你平时每天的练习时间计算。',
+    'Average a day (last 28 days)': '日均（最近 28 天）', 'Show more': '显示更多',
     'Everything here stays on this device.': '这里的所有数据只保存在本设备上。', 'Save': '保存'
   };
   /* the same English word means different things in different places */
