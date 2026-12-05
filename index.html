@@ -2823,7 +2823,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.58" data-build="20261205-200523" data-cache="violin-toolkit-test-"><span>Version 1.58-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.58" data-build="20261205-201024" data-cache="violin-toolkit-test-"><span>Version 1.58-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -5621,9 +5621,8 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","short":"TI","colour":"#3
   function editInstrument(i) {
     open('Edit violin',
       field('Name', '<input id="stfName" maxlength="40" autocomplete="off" value="' + esc(i.name) + '" placeholder="' + esc(T('My violin')) + '">')
-      + field('Size', '<select id="stfSize">' + SIZES.map(function (s) { return '<option' + (i.size === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>')
-      + field('Notes', '<textarea id="stfNotes" maxlength="300" rows="2">' + esc(i.notes) + '</textarea>'),
-      function () { i.name = val('stfName'); i.size = $('stfSize').value; i.notes = val('stfNotes'); }, null);
+      + field('Size', '<select id="stfSize">' + SIZES.map(function (s) { return '<option' + (i.size === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>'),   /* no Notes (Trix) */
+      function () { i.name = val('stfName'); i.size = $('stfSize').value; }, null);
   }
   /* the brand and set picker, shared by Change strings, a history entry and one string */
   function picker() {
