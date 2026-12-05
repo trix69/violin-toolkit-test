@@ -1821,6 +1821,8 @@ html.fg-printing .shell:not([data-view="playalong"]) .pa-bt { display: none !imp
 .launch-btn[aria-current="page"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }   /* the tool in use, when reopened with Switch tool */
 .launch-days { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--fg); font: 500 15px var(--font-note); cursor: pointer; }
 .launch-days[hidden] { display: none; }
+.launch-app { margin-left: 8px; text-decoration: none; font: inherit; }   /* Get the iPhone app (Trix): iPhones and iPads not in Safari */
+@media (max-width: 480px) { .launch-app { margin-left: 0; } .launch-days + .launch-app, .launch-days[hidden] + .launch-app { margin-left: 4px; } }
 .launch-days:hover { border-color: var(--accent); }
 .launch-days:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .launch-days svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
@@ -2844,7 +2846,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.59" data-build="20261206-074218" data-cache="violin-toolkit-test-"><span>Version 1.59-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.59" data-build="20261206-083623" data-cache="violin-toolkit-test-"><span>Version 1.59-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -3021,6 +3023,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       <button type="button" class="launch-btn" data-view="symbols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1.2 6-1 8.5.8 2.5-1.8 5.5-2 8.5-.8v13.2c-3-1.2-6-1-8.5.8-2.5-1.8-5.5-2-8.5-.8z"/><path d="M12 6.3v13.2"/><path d="M16.2 9v5.2"/><ellipse cx="15.2" cy="14.4" rx="1.3" ry="1" fill="currentColor"/></svg><b>Symbols</b><span>Look up music signs and what they mean</span></button>
     </div>
     <button type="button" class="launch-days" id="launchDays" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V7"/><path d="M17 16v-6"/></svg><span class="use-days">Practised on 0 days</span></button>
+    <a class="launch-days launch-app" id="launchApp" href="https://apps.apple.com/app/id6840964711" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M12 7v6.5"/><path d="M9.2 10.8 12 13.6l2.8-2.8"/></svg><span id="launchAppTxt">Get the iPhone app</span></a>
   </div>
   <button type="button" class="tab launch-set" id="launchSettings" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </div>
@@ -11290,6 +11293,17 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
       if (t.indexOf('solfege') >= 0 || t.indexOf('sol') >= 0) I18N.setNames('solfege'); else if (t.indexOf('letter') >= 0) I18N.setNames('letter');
     }
   });
+  /* Get the iPhone app (Trix, 1.59): Safari shows Apple's Smart App Banner (the apple-itunes-app meta, make_pwa.py); other
+     browsers on an iPhone or iPad (Chrome, Firefox, Edge, in-app browsers such as WeChat) get this pill on the start screen */
+  (function () {
+    var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var other = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|YaBrowser|DuckDuckGo|GSA\/|FBAN|FBAV|Instagram|Line\/|MicroMessenger|QQ\/|Weibo|Twitter|Snapchat/i.test(ua) || !/Safari\//.test(ua);
+    var home = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    var a = document.getElementById('launchApp');
+    if (!a || !ios || !other || home || window.VTiOSApp) return;
+    if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.getElementById('launchAppTxt').textContent = 'Get the iPad app';   /* an iPad asks for desktop sites (Macintosh) */
+    a.hidden = false;
+  })();
   function openLaunch(mark, from) {
     if (APP.syncDays) APP.syncDays();   /* up to date when the start screen comes back */
     lastFocus = from || document.activeElement;   /* Safari doesn't focus a clicked button */
@@ -11987,7 +12001,7 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
     'Flat. Raise the pitch.': '偏低。请升高音高。',
     'Sharp. Lower the pitch.': '偏高。请降低音高。',
     /* String Tracker (2026-12-05); text built in strings.js has its own two-language table there */
-    'Practice time and string wear': '练习时间与琴弦磨损', 'See when your strings are due': '看琴弦何时该换',
+    'Practice time and string wear': '练习时间与琴弦磨损', 'See when your strings are due': '看琴弦何时该换', 'Get the iPhone app': '下载 iPhone 应用', 'Get the iPad app': '下载 iPad 应用',
     'How long strings last': '琴弦能用多久', 'Synthetic core': '合成芯', 'Steel core': '钢芯', 'Gut core': '羊肠芯', 'The E string:': 'E 弦：',
     '(for example Thomastik Dominant, Pirastro Evah Pirazzi): the most popular strings for intermediate and advanced players. The G, D and A have a synthetic core (such as nylon or Perlon) wound with aluminium, silver or hydronalium, for a warm, rich tone. Usually 3–6 months of regular playing before they lose their brilliance.': '（例如 Thomastik Dominant、Pirastro Evah Pirazzi）：中高级演奏者最常用的琴弦。G、D、A 弦为合成纤维芯（如尼龙或 Perlon），外缠铝、银或 hydronalium 合金，音色温暖丰富。经常演奏的话，一般 3–6 个月后就不再明亮。',
     '(for example D’Addario Prelude, Pirastro Chromcor): common for beginners and school instruments. Very durable and little affected by humidity, often 6–12 months.': '（例如 D’Addario Prelude、Pirastro Chromcor）：初学者和学校用琴常用。非常耐用，不太受湿度影响，通常能用 6–12 个月。',
