@@ -2633,10 +2633,8 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
         <div class="st-insts" id="stInsts"></div>
         <h3>Practice</h3>
         <dl class="usage st-tot">
-          <div><dt>Today</dt><dd id="stToday">0 min</dd></div>
-          <div><dt>Last 7 days</dt><dd id="stWeek">0 min</dd></div>
-          <div class="st-avg"><dt id="stSinceT" translate="no">Since the strings were changed</dt><dd id="stSince">0 min</dd></div>
           <div class="st-avg"><dt>Average a day (last 28 days)</dt><dd id="stAvg">0 min</dd></div>
+          <div class="st-avg"><dt id="stSinceT" translate="no">Since the strings were changed</dt><dd id="stSince">0 min</dd></div>
         </dl>
         <p class="st-note">Practice time is the time the tuner, metronome or another tool is running, the same as Settings › Practice time. The more you practise, the more the due date follows your own playing.</p>
         <h3>How long strings last</h3>
@@ -2847,7 +2845,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.60" data-build="20261207-221502" data-cache="violin-toolkit-test-"><span>Version 1.60-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.60" data-build="20261207-221803" data-cache="violin-toolkit-test-"><span>Version 1.60-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -5614,7 +5612,7 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
     ps.forEach(function (s) { var k = F.dayOf(s.startedAt); if (k >= from && k <= t) since += +s.durationMinutes || 0; });
     var on = first.when === 'unknown' ? (zh() ? '首次使用' : 'first use') : first.when === 'day' ? date(from) : month(from);
     $('stSinceT').textContent = zh() ? '换弦以来（自' + on + '起）' : 'Since the strings were changed (' + on + ')';
-    $('stToday').textContent = mins(tot.today); $('stWeek').textContent = mins(tot.week); $('stSince').textContent = mins(since); $('stAvg').textContent = mins(tot.avg28);
+    $('stSince').textContent = mins(since); $('stAvg').textContent = mins(tot.avg28);
   }
 
   /* ---- the window for adding and editing ---- */
