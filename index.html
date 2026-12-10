@@ -625,11 +625,18 @@ h1 {
 #view-tuner #gauge .lbl { fill: var(--t-muted); font: 500 11px var(--t-mono); text-anchor: middle; dominant-baseline: middle; }
 #view-tuner #gauge .lbl.big { font: 500 24px var(--t-sans-display); fill: var(--t-muted); }
 #view-tuner #gauge .track { fill: none; stroke: var(--t-line); stroke-width: 6; stroke-linecap: round; }
-#view-tuner #gauge .zone { fill: none; stroke: var(--t-good); stroke-width: 6; stroke-linecap: round; opacity: 0.4; transition: opacity 0.2s; }
+#view-tuner #gauge .zone,
+#view-tuner #gauge .near { fill: none; stroke: var(--t-good); stroke-width: 6; stroke-linecap: round; transition: opacity 0.2s; }
+#view-tuner #gauge .near { opacity: 0.22; }
+#view-tuner #gauge .zone { opacity: 0.5; }
 #view-tuner #gauge .needle { stroke: var(--t-fg); stroke-width: 3; stroke-linecap: round; transition: stroke 0.2s; }
 #view-tuner #gauge .hub { fill: var(--t-fg); transition: fill 0.2s; }
 #view-tuner #gauge #needle { transition: opacity 0.3s; }
+#view-tuner #gauge.near .near,
+#view-tuner #gauge.in-tune .near { opacity: 0.45; }
 #view-tuner #gauge.in-tune .zone { opacity: 1; }
+#view-tuner #gauge.near .needle { stroke: var(--t-good); opacity: 0.6; }
+#view-tuner #gauge.near .hub { fill: var(--t-good); opacity: 0.6; }
 #view-tuner #gauge.in-tune .needle { stroke: var(--t-good); }
 #view-tuner #gauge.in-tune .hub { fill: var(--t-good); }
 #view-tuner #gauge.idle #needle { opacity: 1; }
@@ -652,6 +659,7 @@ h1 {
 #view-tuner .steps-msg.ok { color: var(--t-good); }
 #view-tuner .hint { margin: 14px 0 0; min-height: 1.5em; font-weight: 500; }
 #view-tuner .hint.ok { color: var(--t-good); }
+#view-tuner .hint.near { color: var(--t-good); opacity: 0.75; }
 #view-tuner .hint.off { color: var(--t-fg); }
 #view-tuner .hint.idle { color: var(--t-muted); font-weight: 400; }
 #view-tuner #wave { display: block; width: 100%; height: 64px; margin-top: 14px; border-top: 1px solid var(--t-line); padding-top: 8px; }
@@ -701,6 +709,7 @@ h1 {
 #view-tuner .str.hit .sf,
 #view-tuner .str[aria-pressed="true"] .sf { color: inherit; opacity: 0.85; }
 #view-tuner .str.hit.ok { box-shadow: 0 0 0 3px var(--t-bg), 0 0 0 6px var(--t-good); }
+#view-tuner .str.hit.near { box-shadow: 0 0 0 3px var(--t-bg), 0 0 0 6px color-mix(in srgb, var(--t-good) 45%, var(--t-bg)); }
 #view-tuner .str[aria-pressed="true"]::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--t-sc); animation: ring 1.4s ease-out infinite; pointer-events: none; }
 @keyframes ring { from { transform: scale(0.92); opacity: 0.9; } to { transform: scale(1.14); opacity: 0; } }
 #view-tuner .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -2860,7 +2869,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.60" data-build="20261210-231442" data-cache="violin-toolkit-test-"><span>Version 1.60-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.60" data-build="20261210-232648" data-cache="violin-toolkit-test-"><span>Version 1.60-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone">Done</button>
   </div>
 </div>
@@ -3284,7 +3293,7 @@ function noteGate() {
   }
   var gauge = $('gauge');
   (function build() {
-    var h = '<path class="track" d="' + arc(142, -45, 45) + '"/><path class="zone" d="' + arc(142, -5.4, 5.4) + '"/>';
+    var h = '<path class="track" d="' + arc(142, -45, 45) + '"/><path class="near" d="' + arc(142, -9, 9) + '"/><path class="zone" d="' + arc(142, -5.4, 5.4) + '"/>';
     for (var c = -25; c <= 25; c += 2.5) {
       var deg = c / 25 * 45;
       var major = (c === 0 || Math.abs(c) === 25);
@@ -3328,15 +3337,16 @@ function noteGate() {
       var hit = i === hitIdx, on = hit || (!!tone && tone.i === i);
       strBtns[i].classList.toggle('hit', hit);
       strBtns[i].classList.toggle('ok', hit && hitOk);
+      strBtns[i].classList.toggle('near', hit && hitNear);
       pegEls[i].classList.toggle('on', on);
       strgEls[i].classList.toggle('on', on);
     }
   }
-  function mark(idx, ok) { hitIdx = idx; hitOk = ok; paintStrings(); }
+  function mark(idx, ok, near) { hitIdx = idx; hitOk = ok; hitNear = !!near; paintStrings(); }
 
   /* ---------- guided order: A, D, G, E (Trix) ----------
      Start tuning shows the four strings in order. The tuner still reads whichever string is bowed; the current
-     step ticks off once its string has been held in tune (within 3 cents) for 1 s, and the next one lights up. */
+     step ticks off once its string has been held in tune (within 5 cents, light or dark green) for 1 s, and the next one lights up. */
   var ORDER = [2, 1, 0, 3], NEXT = ['Step 1 of 4: tune the A string first.', 'Step 2 of 4: now tune the D string.', 'Step 3 of 4: now tune the G string.', 'Step 4 of 4: now tune the E string.'];
   var stepsEl = $('steps'), stepLis = $('stepRow').children, stepMsg = $('stepMsg'), step = 0, holdT = 0, passedAt = -1e9, HOLD = 1000;
   function paintSteps(p) {
@@ -3362,7 +3372,7 @@ function noteGate() {
     }
     if (!praise) stepText(NEXT[step]);
     var now = performance.now();
-    if (Math.abs(cents) > 3) { holdT = 0; paintSteps(0); return; }
+    if (Math.abs(cents) > 5) { holdT = 0; paintSteps(0); return; }
     if (!holdT) holdT = now;
     var p = (now - holdT) / HOLD;
     if (p < 1) { paintSteps(p); return; }
@@ -3395,9 +3405,10 @@ function noteGate() {
   function setFreq(fr) {
     last = fr;
     var r = analyse(fr), c = r.cents, a = Math.abs(c);
-    var inTune = a <= 3;
+    var inTune = a <= 3, near = !inTune && a <= 5;
     gauge.classList.remove('idle');
     gauge.classList.toggle('in-tune', inTune);
+    gauge.classList.toggle('near', near);
     nn.textContent = r.name;
     no.textContent = r.oct;
     hzEl.textContent = fr.toFixed(1) + ' Hz';
@@ -3408,12 +3419,15 @@ function noteGate() {
     if (inTune) {
       setHint('In tune.', 'hint ok');
       announce('In tune.');
+    } else if (near) {
+      setHint('In tune (within 5 cents). ' + (c < 0 ? 'A touch higher' : 'A touch lower') + ' for dark green.', 'hint near');
+      announce('In tune.');
     } else {
       setHint((c < 0 ? 'Flat' : 'Sharp') + ' by ' + a.toFixed(1) + ' cents. ' + (c < 0 ? 'Raise' : 'Lower') + ' the pitch' + (a <= 15 ? ' with the fine tuner.' : '.'), 'hint off');
       announce(c < 0 ? 'Flat. Raise the pitch.' : 'Sharp. Lower the pitch.');
     }
     needleT = Math.max(-25, Math.min(25, c)) / 25 * 45;
-    mark(r.idx, inTune);
+    mark(r.idx, inTune, near);
     feedSteps(r.idx, c);
     kick();
   }
@@ -3422,6 +3436,7 @@ function noteGate() {
     last = 0;
     gauge.classList.add('idle');
     gauge.classList.remove('in-tune');
+    gauge.classList.remove('near');
     nn.textContent = '–';
     no.textContent = '';
     hzEl.textContent = '— Hz';
@@ -3658,7 +3673,7 @@ function noteGate() {
   /* ---------- string buttons ---------- */
   var strWrap = $('strings');
   var strBtns = [], pegEls = [], strgEls = [];
-  var hitIdx = -1, hitOk = false;
+  var hitIdx = -1, hitOk = false, hitNear = false;
   // Button centres in the 440 x 360 head drawing: G low left, D high left, A high right, E low right.
   var POS = [{ x: 65, y: 253 }, { x: 65, y: 165 }, { x: 377, y: 132 }, { x: 377, y: 219 }];
   STR.forEach(function (s, i) {
@@ -3689,7 +3704,7 @@ function noteGate() {
   var sel = $('a4');
   sel.textContent = '= ' + a4 + ' Hz';
   function refreshFoot() {
-    $('foot').textContent = 'Open strings at A4 = ' + a4 + ' Hz: G3 ' + shz(55).toFixed(1) + ' · D4 ' + shz(62).toFixed(1) + ' · A4 ' + shz(69).toFixed(1) + ' · E5 ' + shz(76).toFixed(1) + ' Hz. 100 cents make a semitone; within 3 cents counts as in tune.';
+    $('foot').textContent = 'Open strings at A4 = ' + a4 + ' Hz: G3 ' + shz(55).toFixed(1) + ' · D4 ' + shz(62).toFixed(1) + ' · A4 ' + shz(69).toFixed(1) + ' · E5 ' + shz(76).toFixed(1) + ' Hz. 100 cents make a semitone; within 5 cents counts as in tune (light green), within 3 is spot on (dark green).';
   }
   APP.onA4.push(function (v) {
     a4 = v;
@@ -12174,7 +12189,8 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
     [/^([GDAE]) string, ([\d.]+ Hz)(, playing)?$/, function (m, s, f, p) { return s + '弦，' + f + (p ? '，正在播放' : ''); }],
     [/^([GDAE]) string · (\d)(?:st|nd|rd|th)$/, function (m, s, n) { return s + '弦 · 第' + n + '弦'; }],
     [/^(Flat|Sharp) by ([\d.]+) cents\. (Raise|Lower) the pitch( with the fine tuner)?\.$/, function (m, d, a, r, f) { return (d === 'Flat' ? '偏低' : '偏高') + ' ' + a + ' 音分。请' + (r === 'Raise' ? '升高' : '降低') + '音高' + (f ? '（可用微调器）' : '') + '。'; }],
-    [/^Open strings at A4 = (\d+) Hz: (.+) Hz\. 100 cents make a semitone; within 3 cents counts as in tune\.$/, function (m, a, b) { return '空弦音高（A4 = ' + a + ' Hz）：' + b + ' Hz。100 音分为一个半音；误差在 3 音分以内视为音准正确。'; }]
+    [/^Open strings at A4 = (\d+) Hz: (.+) Hz\. 100 cents make a semitone; within 5 cents counts as in tune \(light green\), within 3 is spot on \(dark green\)\.$/, function (m, a, b) { return '空弦音高（A4 = ' + a + ' Hz）：' + b + ' Hz。100 音分为一个半音；误差在 5 音分以内视为音准正确（浅绿），3 音分以内为非常准（深绿）。'; }],
+    [/^In tune \(within 5 cents\)\. A touch (higher|lower) for dark green\.$/, function (m, d) { return '音准正确（5 音分以内）。再调' + (d === 'higher' ? '高' : '低') + '一点点就是深绿。'; }]
   ];
 
   var lang = 'en';
