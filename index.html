@@ -2948,7 +2948,7 @@ a.howto-btn { text-decoration: none; box-sizing: border-box; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.64" data-build="20261214-131800" data-cache="violin-toolkit-test-"><span>Version 1.64-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.64" data-build="20261214-132103" data-cache="violin-toolkit-test-"><span>Version 1.64-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone" data-vt="vt.settings.done.button.text">Done</button>
   </div>
 </div>
@@ -11018,6 +11018,7 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
       if (!t.closest) return true;
       if (paOn && paRes && t.closest('#mpScore')) return false;   /* dragging the result's strip (Trix) */
       if (t.closest('input, select, textarea, .mp-mixpop, .mp-abpop, .mp-lvmenu, [role="dialog"], .sheet')) return false;
+      if (t.closest('.mp-pv.turn')) return false;   /* the 3D violin: a swipe there turns it, not the page (Trix) */
       if (fgShown && fgPages.classList.contains('zoomed') && fgPages.scrollWidth > fgPages.clientWidth + 2) return false;
       return true;
     }
