@@ -3096,7 +3096,7 @@ html.tv .sheet, html.tv .sheet-card { scroll-padding: 24px 0 96px; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.67" data-build="20261226-194500" data-cache="violin-toolkit-test-"><span>Version 1.67-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.67" data-build="20261226-203833" data-cache="violin-toolkit-test-"><span>Version 1.67-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone" data-vt="vt.settings.done.button.text">Done</button>
   </div>
 </div>
@@ -13317,7 +13317,9 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
     if (pdf && on) fgRowEl.appendChild(pdf); else if (pdf && fgPdfHome.parentNode) fgPdfHome.parentNode.insertBefore(pdf, fgPdfHome.nextSibling);
   }
   APP.views.playalong = {
-    show: function () { paRowUp(true); paOn = true; bg = false; appCall('rotate', false); paLayout(); paTickMarks(); if (paRes) paShowResult(); },
+    show: function () { paRowUp(true); paOn = true; bg = false; appCall('rotate', false); paLayout(); paTickMarks(); if (paRes) paShowResult();
+      if (paView === 'live' && phone() && innerWidth > innerHeight && !full) setFull(true, true);   /* entered sideways on Live: full screen, as the player's fingerboard (Hermes F150) */
+    },
     hide: function () {
       partsOff();   /* the Violin/Accompaniment note leaves with its tool (Hermes F122: it lay over the Tuner) */
       if (paTake) paStop();   /* leaving the tool ends the take (the analysis still runs) */
