@@ -166,6 +166,7 @@ body {
 
 body[data-view="tuner"] { background: var(--t-bg); color: var(--t-fg); }
 .shell { max-width: 720px; margin: 0 auto; }
+html.page-full .shell { max-width: none; }   /* full screen (Trix): the whole screen, not the 720 px column */
 .skip { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: 600 15px var(--font-note); text-decoration: none; }
 .skip:focus { top: 12px; }
 #main:focus { outline: none; }
@@ -1915,6 +1916,7 @@ html.fg-printing .shell:not([data-view="playalong"]) .pa-bt { display: none !imp
 .tab.launch-set { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(env(safe-area-inset-right, 0px) + 12px); }   /* Settings, so the language can be changed before choosing */
 /* on wide screens, over the app bar's own gear (the right end of the 720px column) rather than at the window's edge */
 @media (min-width: 481px) { .tab.launch-set { top: calc(env(safe-area-inset-top, 0px) + 15px); right: max(calc(env(safe-area-inset-right, 0px) + 12px), calc((100% - 720px) / 2)); } }
+@media (min-width: 481px) { html.page-full .tab.launch-set { right: calc(env(safe-area-inset-right, 0px) + 16px); } }   /* full screen: the column is the whole width */
 .launch-card { width: min(100%, 720px); text-align: center; outline: none; }
 .launch h2 { margin: 0; font: 700 clamp(30px, 6vw, 44px)/1.1 var(--font-display); letter-spacing: -0.02em; }
 .launch-sub { margin: 8px 0 22px; font: 400 14px var(--font-mono); letter-spacing: .04em; color: var(--muted); }
@@ -3102,7 +3104,7 @@ html.tv .sheet, html.tv .sheet-card { scroll-padding: 24px 0 96px; }
       </div>
       </div>
     </div>
-    <button type="button" class="ver" id="verBtn" data-version="1.68" data-build="20261229-164824" data-cache="violin-toolkit-test-"><span>Version 1.68-test</span> · <span id="verMsg">Check for updates</span></button>
+    <button type="button" class="ver" id="verBtn" data-version="1.68" data-build="20261229-170238" data-cache="violin-toolkit-test-"><span>Version 1.68-test</span> · <span id="verMsg">Check for updates</span></button>
     <button type="button" class="sheet-done" id="sheetDone" data-vt="vt.settings.done.button.text">Done</button>
   </div>
 </div>
@@ -15419,6 +15421,8 @@ window.STRCAT = {"brands":[{"brand":"Thomastik-Infeld","word":"THOMASTIK","short
     function sync() {
       var on = !!el();
       fb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      de.classList.toggle('page-full', on);   /* the page's column widens to the screen (Trix) */
+      window.dispatchEvent(new Event('resize'));
       I18N.put(fb, on ? 'vt.common.exitfullscreen.button.aria' : 'vt.common.fullscreen.button.aria', null, 'aria');
       I18N.put(fb, on ? 'vt.common.exitfullscreen.button.title' : 'vt.common.fullscreen.button.title', null, 'title');
     }
